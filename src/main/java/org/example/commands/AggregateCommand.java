@@ -39,7 +39,7 @@ public record AggregateCommand(Map<String, DataSource> sources, Map<String, Stor
         log.info("Start aggregation: sources={}, output={}, format={}, mode={}",
                 sourceNames, output, formatStr, mode);
 
-        // ВНИМАНИЕ: в record-ах обращение к полям идет через методы sources() и storages()
+        // в record-ах обращение к полям идет через методы sources() и storages()
         Storage storage = storages().get(formatStr.toLowerCase());
         if (storage == null) {
             throw new IllegalArgumentException("Unknown format: " + formatStr);

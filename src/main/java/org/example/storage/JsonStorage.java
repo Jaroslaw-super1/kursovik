@@ -53,7 +53,7 @@ public record JsonStorage(ObjectMapper mapper) implements Storage {
 
         // 2. Читаем JSON из файла и превращаем в список объектов
         return mapper().readValue(path.toFile(),
-                new TypeReference<List<AggregatedRecord>>() {});
+                new TypeReference<>() {});
     }
 
     @Override

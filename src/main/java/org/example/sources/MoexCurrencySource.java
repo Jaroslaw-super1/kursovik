@@ -98,12 +98,12 @@ public record MoexCurrencySource(HttpClientWrapper http, ObjectMapper mapper) im
 
             // 3. Записываем значение в Map, если оно не null
             JsonNode val = row.get(i);
-            if (val.isNull() || val.isMissingNode()) {
-                // оставляем null
-            } else if (val.isNumber()) {
-                fields.put(col, val.numberValue());
-            } else {
-                fields.put(col, val.asText());
+            if (!val.isNull() && !val.isMissingNode()) {
+                if (val.isNumber()) {
+                    fields.put(col, val.numberValue());
+                } else {
+                    fields.put(col, val.asText());
+                }
             }
         }
     }

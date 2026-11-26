@@ -1,77 +1,131 @@
 [ {
   "source" : "moex",
-  "fetchedAt" : "2026-11-10T18:59:47.620517393Z",
+  "fetchedAt" : "2026-11-20T16:10:53.387436724Z",
   "fields" : {
-    "VALTODAY" : null,
-    "NUMTRADES" : 61,
-    "LAST" : 83.65,
+    "NUMTRADES" : 98,
+    "LAST" : 81.69,
     "BIDDEPTHT" : null,
     "OFFER" : null,
-    "OPEN" : 83,
-    "UPDATETIME" : "21:44:42",
+    "OPEN" : 82.45,
+    "UPDATETIME" : "18:55:50",
     "VOLTODAY" : null,
     "BID" : null,
     "SECID" : "USD000UTSTOM",
     "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
     "ticker" : "USD000UTSTOM",
-    "change" : 0.6500000000000057
+    "change" : -0.7600000000000051
   }
 }, {
   "source" : "moex",
-  "fetchedAt" : "2026-11-10T18:59:48.308121644Z",
+  "fetchedAt" : "2026-11-20T16:10:54.063601007Z",
   "fields" : {
-    "VALTODAY" : null,
-    "NUMTRADES" : 47953,
-    "LAST" : 12.422,
+    "NUMTRADES" : 84053,
+    "LAST" : 12.143,
     "BIDDEPTHT" : null,
     "OFFER" : null,
-    "OPEN" : 12.3725,
-    "UPDATETIME" : "19:00:00",
+    "OPEN" : 12.222,
+    "UPDATETIME" : "18:55:53",
     "VOLTODAY" : null,
     "BID" : null,
     "SECID" : "CNYRUB_TOM",
     "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
     "ticker" : "CNYRUB_TOM",
-    "change" : 0.0495000000000001
+    "change" : -0.07899999999999885
   }
 }, {
   "source" : "moex",
-  "fetchedAt" : "2026-11-10T18:59:48.327800479Z",
+  "fetchedAt" : "2026-11-20T16:10:54.099778458Z",
   "fields" : {
-    "VALTODAY" : null,
-    "NUMTRADES" : 7730,
-    "LAST" : 10840,
+    "NUMTRADES" : 19865,
+    "LAST" : 9433.5,
     "BIDDEPTHT" : null,
     "OFFER" : null,
-    "OPEN" : 10998.5,
-    "UPDATETIME" : "19:00:01",
+    "OPEN" : 9444,
+    "UPDATETIME" : "18:55:53",
     "VOLTODAY" : null,
     "BID" : null,
     "SECID" : "GLDRUB_TOM",
     "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
     "ticker" : "GLDRUB_TOM",
-    "change" : -158.5
+    "change" : -10.5
   }
 }, {
   "source" : "weather",
-  "fetchedAt" : "2026-11-10T18:59:49.373758476Z",
+  "fetchedAt" : "2026-11-20T16:10:54.365611316Z",
   "fields" : {
     "city" : "Saint Petersburg",
-    "init" : "2026111012",
+    "init" : "2026112006",
     "timepoint" : 3,
     "temperature" : 2,
-    "windSpeed" : 3,
-    "windDirection" : "SW",
-    "cloudCover" : 6,
+    "windSpeed" : 2,
+    "windDirection" : "SE",
+    "cloudCover" : 9,
     "precipitation" : "none"
   }
 }, {
-  "source" : "exchangerate",
-  "fetchedAt" : "2026-11-10T18:59:50.860988404Z",
+  "source" : "moex",
+  "fetchedAt" : "2026-11-20T16:10:54.389636953Z",
   "fields" : {
-    "timestamp" : 1794333600,
-    "usdRub" : 83.1760,
-    "cnyRub" : 12.4632,
-    "xauRubPerGram" : 10746.50
+    "NUMTRADES" : 98,
+    "LAST" : 81.69,
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 82.45,
+    "UPDATETIME" : "18:55:50",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "USD000UTSTOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "ticker" : "USD000UTSTOM",
+    "change" : -0.7600000000000051
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-20T16:10:54.411924932Z",
+  "fields" : {
+    "NUMTRADES" : 84053,
+    "LAST" : 12.143,
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 12.222,
+    "UPDATETIME" : "18:55:53",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "CNYRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "ticker" : "CNYRUB_TOM",
+    "change" : -0.07899999999999885
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-20T16:10:54.511298818Z",
+  "fields" : {
+    "NUMTRADES" : 19865,
+    "LAST" : 9433.5,
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 9444,
+    "UPDATETIME" : "18:55:53",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "GLDRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "ticker" : "GLDRUB_TOM",
+    "change" : -10.5
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-20T16:10:54.784725459Z",
+  "fields" : {
+    "timestamp" : 1795190400,
+    "usdRub" : 81.8270,
+    "cnyRub" : 12.2685,
+    "xauRubPerGram" : 9342.70
   }
 } ]

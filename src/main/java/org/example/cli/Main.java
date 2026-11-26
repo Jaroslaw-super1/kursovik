@@ -29,7 +29,7 @@ import java.util.Map;
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // 1. Создаем общие зависимости
         ObjectMapper mapper = createMapper();
         HttpClientWrapper http = new HttpClientWrapper();
@@ -66,10 +66,8 @@ public class Main {
             command.execute(params);
         } catch (IOException e) {
             log.error("I/O error: {}", e.getMessage(), e);
-            System.exit(1);
         } catch (IllegalArgumentException e) {
             log.error("Invalid argument: {}", e.getMessage(), e);
-            System.exit(2);
         }
     }
 
