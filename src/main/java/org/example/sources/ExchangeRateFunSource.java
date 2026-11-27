@@ -7,6 +7,7 @@ import org.example.http.HttpClientWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
@@ -62,10 +63,12 @@ public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper)
                                     .setScale(2, RoundingMode.HALF_UP));
                 }
             }
-        } catch (Exception e) {
-            // 8. Если произошла ошибка (сеть, парсинг), логируем её.
-            // Программа не падает, запись просто сохранится с null-полями.
-            log.error("Failed to fetch rates from exchangerate.fun", e);
+        } catch (IOException e) {
+            // 8. Ловим только сетевые ошибки и ошибки парсинга JSON
+            log.error("Network or JSON parsing error while fetching weather", e);
+        } catch (RuntimeException e) {
+            // 9. Ловим ошибки логики (например, если формат данных резко изменился)
+            log.error("Unexpected data format from 7Timer", e);
         }
 
         // 9. Возвращаем список с одной записью

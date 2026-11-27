@@ -7,6 +7,7 @@ import org.example.http.HttpClientWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -74,9 +75,12 @@ public record MoexCurrencySource(HttpClientWrapper http, ObjectMapper mapper) im
                 double change = ((Number) last).doubleValue() - ((Number) open).doubleValue();
                 fields.put("change", change);
             }
-        } catch (Exception e) {
-            // 6. Если произошла ошибка (сеть, парсинг) — логируем её, запись сохранится с null-полями
-            log.error("Failed to fetch MOEX {} ", ticker, e);
+        } catch (IOException e) {
+            // 8. Ловим только сетевые ошибки и ошибки парсинга JSON
+            log.error("Network or JSON parsing error while fetching weather", e);
+        } catch (RuntimeException e) {
+            // 9. Ловим ошибки логики (например, если формат данных резко изменился)
+            log.error("Unexpected data format from 7Timer", e);
         }
 
         // 7. Возвращаем готовую модель записи

@@ -7,6 +7,7 @@ import org.example.http.HttpClientWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -69,9 +70,12 @@ public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) impl
                 putNum(fields, "cloudCover",    first.path("cloudcover"));
                 putText(fields, "precipitation", first.path("prec_type"));
             }
-        } catch (Exception e) {
-            // 8. При любой сетевой или ошибке парсинга пишем лог (данные вернутся с null-полями)
-            log.error("Failed to fetch weather from 7Timer", e);
+        } catch (IOException e) {
+            // 8. Ловим только сетевые ошибки и ошибки парсинга JSON
+            log.error("Network or JSON parsing error while fetching weather", e);
+        } catch (RuntimeException e) {
+            // 9. Ловим ошибки логики (например, если формат данных резко изменился)
+            log.error("Unexpected data format from 7Timer", e);
         }
 
         // 9. Возвращаем готовую запись (используем getName() и текущее время)

@@ -56,3 +56,75 @@
 2026-11-20 19:10:54.511 INFO  org.example.core.Aggregator - Fetching source: exchangerate
 2026-11-20 19:10:54.784 INFO  org.example.core.Aggregator - Source exchangerate returned 1 records
 2026-11-20 19:10:54.863 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=CREATE, format=json)
+2026-11-26 21:01:49.346 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, exchangerate], output=data.json, format=json, mode=CREATE
+2026-11-26 21:01:49.348 INFO  org.example.core.Aggregator - Fetching source: moex
+2026-11-26 21:01:49.353 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
+java.io.IOException: HTTP request was interrupted
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
+	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
+	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
+	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
+	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
+	at org.example.cli.Main.main(Main.java:66)
+Caused by: java.lang.InterruptedException: null
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
+	... 5 common frames omitted
+2026-11-26 21:01:49.355 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
+java.io.IOException: HTTP request was interrupted
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
+	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
+	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
+	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
+	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
+	at org.example.cli.Main.main(Main.java:66)
+Caused by: java.lang.InterruptedException: null
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
+	... 5 common frames omitted
+2026-11-26 21:01:49.355 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
+java.io.IOException: HTTP request was interrupted
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
+	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
+	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
+	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
+	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
+	at org.example.cli.Main.main(Main.java:66)
+Caused by: java.lang.InterruptedException: null
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
+	... 5 common frames omitted
+2026-11-26 21:01:49.355 INFO  org.example.core.Aggregator - Source moex returned 3 records
+2026-11-26 21:01:49.355 INFO  org.example.core.Aggregator - Fetching source: weather
+2026-11-26 21:01:49.356 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-11-26 21:01:49.356 ERROR o.example.sources.SevenTimerSource - Network or JSON parsing error while fetching weather
+java.io.IOException: HTTP request was interrupted
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
+	at org.example.sources.SevenTimerSource.fetch(SevenTimerSource.java:47)
+	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
+	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
+	at org.example.cli.Main.main(Main.java:66)
+Caused by: java.lang.InterruptedException: null
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
+	... 4 common frames omitted
+2026-11-26 21:01:49.356 INFO  org.example.core.Aggregator - Source weather returned 1 records
+2026-11-26 21:01:49.356 INFO  org.example.core.Aggregator - Fetching source: exchangerate
+2026-11-26 21:01:49.356 ERROR o.e.sources.ExchangeRateFunSource - Network or JSON parsing error while fetching weather
+java.io.IOException: HTTP request was interrupted
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
+	at org.example.sources.ExchangeRateFunSource.fetch(ExchangeRateFunSource.java:42)
+	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
+	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
+	at org.example.cli.Main.main(Main.java:66)
+Caused by: java.lang.InterruptedException: null
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
+	... 4 common frames omitted
+2026-11-26 21:01:49.356 INFO  org.example.core.Aggregator - Source exchangerate returned 1 records
+2026-11-26 21:01:49.396 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=CREATE, format=json)

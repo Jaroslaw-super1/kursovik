@@ -30,6 +30,8 @@ public class HttpClientWrapper {
                     .GET()
                     .build();
 
+//            Thread.currentThread().interrupt();
+
             // 3. Отправляем запрос и получаем ответ в виде строки (BodyHandlers.ofString)
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
