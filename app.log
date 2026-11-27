@@ -65,7 +65,7 @@ java.io.IOException: HTTP request was interrupted
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
 	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
 	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.cli.Main.main(Main.java:66)
+	at org.example.AggregatorApplication.main(Main.java:66)
 Caused by: java.lang.InterruptedException: null
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
@@ -78,7 +78,7 @@ java.io.IOException: HTTP request was interrupted
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
 	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
 	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.cli.Main.main(Main.java:66)
+	at org.example.AggregatorApplication.main(Main.java:66)
 Caused by: java.lang.InterruptedException: null
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
@@ -91,7 +91,7 @@ java.io.IOException: HTTP request was interrupted
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
 	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
 	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.cli.Main.main(Main.java:66)
+	at org.example.AggregatorApplication.main(Main.java:66)
 Caused by: java.lang.InterruptedException: null
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
@@ -106,7 +106,7 @@ java.io.IOException: HTTP request was interrupted
 	at org.example.sources.SevenTimerSource.fetch(SevenTimerSource.java:47)
 	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
 	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.cli.Main.main(Main.java:66)
+	at org.example.AggregatorApplication.main(Main.java:66)
 Caused by: java.lang.InterruptedException: null
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
@@ -120,7 +120,7 @@ java.io.IOException: HTTP request was interrupted
 	at org.example.sources.ExchangeRateFunSource.fetch(ExchangeRateFunSource.java:42)
 	at org.example.core.Aggregator.aggregate(Aggregator.java:38)
 	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.cli.Main.main(Main.java:66)
+	at org.example.AggregatorApplication.main(Main.java:66)
 Caused by: java.lang.InterruptedException: null
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
@@ -128,3 +128,104 @@ Caused by: java.lang.InterruptedException: null
 	... 4 common frames omitted
 2026-11-26 21:01:49.356 INFO  org.example.core.Aggregator - Source exchangerate returned 1 records
 2026-11-26 21:01:49.396 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=CREATE, format=json)
+2026-11-27 14:35:15.044 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 42925 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
+2026-11-27 14:35:15.045 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 14:35:15.703 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-27 14:35:15.714 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:35:15.715 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 14:35:15.716 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-27 14:35:15.749 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 14:35:15.749 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 666 ms
+2026-11-27 14:35:15.999 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:35:16.010 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-27 14:35:16.016 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.271 seconds (process running for 1.622)
+2026-11-27 14:35:41.311 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 14:35:41.312 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-27 14:35:41.312 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-11-27 14:35:41.346 ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "java.util.Map.entrySet()" because "sourceParams" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "java.util.Map.entrySet()" because "sourceParams" is null
+	at org.example.scheduler.PollingScheduler.start(PollingScheduler.java:27)
+	at org.example.service.PollingService.startPolling(PollingService.java:35)
+	at org.example.controller.PollingController.start(PollingController.java:21)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1272)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1797)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-27 14:38:32.086 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27 14:38:32.097 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-27 14:38:39.124 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 43626 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
+2026-11-27 14:38:39.127 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 14:38:39.799 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-27 14:38:39.811 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:38:39.813 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 14:38:39.813 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-27 14:38:39.845 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 14:38:39.845 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 683 ms
+2026-11-27 14:38:40.098 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:38:40.111 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-27 14:38:40.117 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.307 seconds (process running for 1.675)
+2026-11-27 14:38:45.560 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 14:38:45.560 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-27 14:38:45.561 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-11-27 14:39:24.230 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27 14:39:24.238 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-27 14:40:30.395 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 44484 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
+2026-11-27 14:40:30.398 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 14:40:31.202 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-27 14:40:31.215 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:40:31.217 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 14:40:31.217 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-27 14:40:31.259 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 14:40:31.260 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 816 ms
+2026-11-27 14:40:31.586 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-27 14:40:31.598 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-27 14:40:31.607 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.561 seconds (process running for 2.004)
+2026-11-27 14:40:37.235 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 14:40:37.236 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-27 14:40:37.237 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-11-27 14:41:44.687 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27 14:41:44.696 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete

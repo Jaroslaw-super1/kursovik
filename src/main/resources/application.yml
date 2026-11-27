@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+polling:
+  n: 3 # Максимум 3 задачи одновременно
+  t: 10 # Интервал 10 секунд после завершения
+  output: data.json
+  format: json
+  sources:
+    moex:
+      - ticker: USD000UTSTOM
+      - ticker: CNYRUB_TOM
+    weather:
+      - city: "Saint Petersburg"
+      - city: "Moscow"
+    exchangerate:
+      - base: RUB
+      - base: RUB

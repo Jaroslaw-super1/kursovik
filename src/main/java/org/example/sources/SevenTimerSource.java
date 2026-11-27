@@ -13,15 +13,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// Источник погоды: запрашивает 7Timer! по координатам СПб и берёт первый
+// Источник погоды: запрашивает 7Timer! по координатам города и берёт первый
 // элемент dataseries (прогноз на +N часов от init) — температуру, ветер, облачность.
 // Использован record для автоматического создания конструктора и полей.
 public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) implements DataSource {
 
     private static final Logger log = LoggerFactory.getLogger(SevenTimerSource.class);
-
-    private static final String URL =
-            "https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json";
 
     @Override
     public String getName() {
@@ -29,10 +26,24 @@ public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) impl
     }
 
     @Override
-    public List<AggregatedRecord> fetch() {
-        // 1. Создаем Map для хранения извлеченных полей (используем LinkedHashMap для сохранения порядка)
+    public List<AggregatedRecord> fetch(Map<String, String> params) {
+        // 1. Достаем город из переданных параметров (по умолчанию Санкт-Петербург)
+        String city = params.getOrDefault("city", "Saint Petersburg");
+
+        // 2. Определяем координаты в зависимости от города (для выполнения требования "2 набора параметров")
+        double lat = 59.9343;
+        double lon = 30.3351;
+        if ("Moscow".equalsIgnoreCase(city)) {
+            lat = 55.7558;
+            lon = 37.6173;
+        }
+
+        // 3. Формируем URL с нужными координатами
+        String url = String.format("https://www.7timer.info/bin/api.pl?lon=%s&lat=%s&product=civil&output=json", lon, lat);
+
+        // 4. Создаем Map для хранения извлеченных полей
         Map<String, Object> fields = new LinkedHashMap<>();
-        fields.put("city", "Saint Petersburg");
+        fields.put("city", city); // Записываем город, для которого делали запрос
         fields.put("init", null);
         fields.put("timepoint", null);
         fields.put("temperature", null);
@@ -42,27 +53,27 @@ public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) impl
         fields.put("precipitation", null);
 
         try {
-            // 2. Выполняем HTTP-запрос с помощью обертки http()
-            log.info("Calling 7Timer: {}", URL);
-            String body = http().get(URL);
+            // 5. Выполняем HTTP-запрос с помощью обертки http()
+            log.info("Calling 7Timer for city {}: {}", city, url);
+            String body = http().get(url);
             log.info("Got {} bytes from 7Timer", body.length());
 
-            // 3. Парсим ответ от API в JSON-дерево с помощью mapper()
+            // 6. Парсим ответ от API в JSON-дерево с помощью mapper()
             JsonNode root = mapper().readTree(body);
 
-            // 4. Извлекаем время инициализации прогноза (если оно есть)
+            // 7. Извлекаем время инициализации прогноза (если оно есть)
             if (root.hasNonNull("init")) {
                 fields.put("init", root.get("init").asText());
             }
 
-            // 5. Достаем массив с прогнозами
+            // 8. Достаем массив с прогнозами
             JsonNode dataSeries = root.path("dataseries");
 
-            // 6. Если массив не пустой, берем первый элемент (ближайший прогноз)
+            // 9. Если массив не пустой, берем первый элемент (ближайший прогноз)
             if (dataSeries.isArray() && !dataSeries.isEmpty()) {
                 JsonNode first = dataSeries.get(0);
 
-                // 7. Извлекаем конкретные значения (температуру, ветер и т.д.)
+                // 10. Извлекаем конкретные значения (температуру, ветер и т.д.)
                 putNum(fields, "timepoint",     first.path("timepoint"));
                 putNum(fields, "temperature",   first.path("temp2m"));
                 putNum(fields, "windSpeed",     first.path("wind10m").path("speed"));
@@ -71,14 +82,14 @@ public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) impl
                 putText(fields, "precipitation", first.path("prec_type"));
             }
         } catch (IOException e) {
-            // 8. Ловим только сетевые ошибки и ошибки парсинга JSON
-            log.error("Network or JSON parsing error while fetching weather", e);
+            // 11. Ловим только сетевые ошибки и ошибки парсинга JSON
+            log.error("Network or JSON parsing error while fetching weather for {}", city, e);
         } catch (RuntimeException e) {
-            // 9. Ловим ошибки логики (например, если формат данных резко изменился)
-            log.error("Unexpected data format from 7Timer", e);
+            // 12. Ловим ошибки логики (например, если формат данных резко изменился)
+            log.error("Unexpected data format from 7Timer for {}", city, e);
         }
 
-        // 9. Возвращаем готовую запись (используем getName() и текущее время)
+        // 13. Возвращаем готовую запись (используем getName() и текущее время)
         return List.of(new AggregatedRecord(getName(), Instant.now(), fields));
     }
 

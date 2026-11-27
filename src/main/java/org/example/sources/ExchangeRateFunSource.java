@@ -29,7 +29,7 @@ public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper)
     }
 
     @Override
-    public List<AggregatedRecord> fetch() {
+    public List<AggregatedRecord> fetch(Map<String, String> params) {
         // 1. Создаем Map для хранения полей (сразу задаем дефолтные значения null)
         Map<String, Object> fields = new LinkedHashMap<>();
         fields.put("timestamp", null);
@@ -38,7 +38,7 @@ public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper)
         fields.put("xauRubPerGram", null);
 
         try {
-            // 2. Делаем HTTP-запрос к API
+            // 2. Делаем HTTP-запрос к API (параметры не используются, запрашиваем базовый RUB)
             String body = http().get(URL); // Обращаемся к http через метод http()
 
             // 3. Парсим ответ JSON в дерево
@@ -65,13 +65,13 @@ public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper)
             }
         } catch (IOException e) {
             // 8. Ловим только сетевые ошибки и ошибки парсинга JSON
-            log.error("Network or JSON parsing error while fetching weather", e);
+            log.error("Network or JSON parsing error while fetching exchangerate.fun", e);
         } catch (RuntimeException e) {
             // 9. Ловим ошибки логики (например, если формат данных резко изменился)
-            log.error("Unexpected data format from 7Timer", e);
+            log.error("Unexpected data format from exchangerate.fun", e);
         }
 
-        // 9. Возвращаем список с одной записью
+        // 10. Возвращаем список с одной записью
         return List.of(new AggregatedRecord(getName(), Instant.now(), fields));
     }
 

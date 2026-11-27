@@ -24,7 +24,7 @@ public record CsvStorage() implements Storage {
     private static final String HEADER = "source,fetchedAt,field,value";
 
     @Override
-    public void save(List<AggregatedRecord> records, Path path, WriteMode mode) throws IOException {
+    public synchronized void save(List<AggregatedRecord> records, Path path, WriteMode mode) throws IOException {
         // 1. Определяем, какой список будем записывать
         List<AggregatedRecord> toWrite;
         if (mode == WriteMode.APPEND && Files.exists(path) && Files.size(path) > 0) {
