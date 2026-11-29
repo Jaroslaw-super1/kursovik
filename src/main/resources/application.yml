@@ -2,8 +2,8 @@ server:
   port: 8080
 
 polling:
-  n: 3 # Максимум 3 задачи одновременно
-  t: 10 # Интервал 10 секунд после завершения
+  n: 3
+  t: 10
   output: data.json
   format: json
   sources:
@@ -15,4 +15,4 @@ polling:
       - city: "Moscow"
     exchangerate:
       - base: RUB
-      - base: RUB
+      - base: EUR

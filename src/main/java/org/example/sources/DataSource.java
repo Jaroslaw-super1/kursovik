@@ -1,6 +1,6 @@
 package org.example.sources;
 
-import org.example.core.AggregatedRecord;
+import org.example.model.AggregatedRecord;
 
 import java.util.List;
 import java.util.Map;

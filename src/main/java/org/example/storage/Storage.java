@@ -1,6 +1,6 @@
 package org.example.storage;
 
-import org.example.core.AggregatedRecord;
+import org.example.model.AggregatedRecord;
 
 import java.io.IOException;
 import java.nio.file.Path;

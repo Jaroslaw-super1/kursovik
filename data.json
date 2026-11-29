@@ -1,0 +1,264 @@
+[ {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:07.038082499Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 82.9625,
+    "UPDATETIME" : "23:55:00",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "USD000UTSTOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 77,
+    "LAST" : 82.5775,
+    "ticker" : "USD000UTSTOM",
+    "change" : -0.3850000000000051
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:07.038084032Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 12.326,
+    "UPDATETIME" : "23:50:01",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "CNYRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 63065,
+    "LAST" : 12.3135,
+    "ticker" : "CNYRUB_TOM",
+    "change" : -0.012500000000001066
+  }
+}, {
+  "source" : "weather",
+  "fetchedAt" : "2026-11-28T13:13:07.071096162Z",
+  "fields" : {
+    "city" : "Saint Petersburg",
+    "init" : "2026112806",
+    "timepoint" : 3,
+    "temperature" : -4,
+    "windSpeed" : 2,
+    "windDirection" : "NW",
+    "cloudCover" : 5,
+    "precipitation" : "none"
+  }
+}, {
+  "source" : "weather",
+  "fetchedAt" : "2026-11-28T13:13:07.279871713Z",
+  "fields" : {
+    "city" : "Moscow",
+    "init" : "2026112806",
+    "timepoint" : 3,
+    "temperature" : -4,
+    "windSpeed" : 3,
+    "windDirection" : "N",
+    "cloudCover" : 9,
+    "precipitation" : "none"
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:07.547498921Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:07.547846542Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:12.100540481Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 82.9625,
+    "UPDATETIME" : "23:55:00",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "USD000UTSTOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 77,
+    "LAST" : 82.5775,
+    "ticker" : "USD000UTSTOM",
+    "change" : -0.3850000000000051
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:12.103724857Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 12.326,
+    "UPDATETIME" : "23:50:01",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "CNYRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 63065,
+    "LAST" : 12.3135,
+    "ticker" : "CNYRUB_TOM",
+    "change" : -0.012500000000001066
+  }
+}, {
+  "source" : "weather",
+  "fetchedAt" : "2026-11-28T13:13:12.519488223Z",
+  "fields" : {
+    "city" : "Moscow",
+    "init" : "2026112806",
+    "timepoint" : 3,
+    "temperature" : -4,
+    "windSpeed" : 3,
+    "windDirection" : "N",
+    "cloudCover" : 9,
+    "precipitation" : "none"
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:12.766592719Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:12.766596836Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:17.156695486Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 12.326,
+    "UPDATETIME" : "23:50:01",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "CNYRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 63065,
+    "LAST" : 12.3135,
+    "ticker" : "CNYRUB_TOM",
+    "change" : -0.012500000000001066
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:17.157928346Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 82.9625,
+    "UPDATETIME" : "23:55:00",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "USD000UTSTOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 77,
+    "LAST" : 82.5775,
+    "ticker" : "USD000UTSTOM",
+    "change" : -0.3850000000000051
+  }
+}, {
+  "source" : "weather",
+  "fetchedAt" : "2026-11-28T13:13:17.757260655Z",
+  "fields" : {
+    "city" : "Moscow",
+    "init" : "2026112806",
+    "timepoint" : 3,
+    "temperature" : -4,
+    "windSpeed" : 3,
+    "windDirection" : "N",
+    "cloudCover" : 9,
+    "precipitation" : "none"
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:17.988397414Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "exchangerate",
+  "fetchedAt" : "2026-11-28T13:13:17.988418913Z",
+  "fields" : {
+    "timestamp" : 1795867214,
+    "usdRub" : 81.6913,
+    "cnyRub" : 12.2577,
+    "xauRubPerGram" : 9597.5
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:22.210123314Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 12.326,
+    "UPDATETIME" : "23:50:01",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "CNYRUB_TOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 63065,
+    "LAST" : 12.3135,
+    "ticker" : "CNYRUB_TOM",
+    "change" : -0.012500000000001066
+  }
+}, {
+  "source" : "moex",
+  "fetchedAt" : "2026-11-28T13:13:22.217017582Z",
+  "fields" : {
+    "BIDDEPTHT" : null,
+    "OFFER" : null,
+    "OPEN" : 82.9625,
+    "UPDATETIME" : "23:55:00",
+    "VOLTODAY" : null,
+    "BID" : null,
+    "SECID" : "USD000UTSTOM",
+    "OFFERDEPTHT" : null,
+    "VALTODAY" : null,
+    "NUMTRADES" : 77,
+    "LAST" : 82.5775,
+    "ticker" : "USD000UTSTOM",
+    "change" : -0.3850000000000051
+  }
+}, {
+  "source" : "weather",
+  "fetchedAt" : "2026-11-28T13:13:22.997556841Z",
+  "fields" : {
+    "city" : "Moscow",
+    "init" : "2026112806",
+    "timepoint" : 3,
+    "temperature" : -4,
+    "windSpeed" : 3,
+    "windDirection" : "N",
+    "cloudCover" : 9,
+    "precipitation" : "none"
+  }
+} ]

@@ -4,6 +4,7 @@ import org.example.config.AppConfig.PollingProperties;
 import org.example.dto.PollingRequest;
 import org.example.dto.PollingStatusResponse;
 import org.example.service.PollingService;
+import org.example.storage.WriteMode;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class PollingController {
     public void start(@RequestBody(required = false) PollingRequest request) {
         // Если тело запроса не передано (curl -X POST без -d), создаем пустой объект
         if (request == null) {
-            request = new PollingRequest(null, null, null, null, null);
+            request = new PollingRequest(null, null, null, null, null, null);
         }
 
         // Подставляем значения по умолчанию из application.yml, если поля не переданы
@@ -33,12 +34,15 @@ public class PollingController {
         String format = request.format() != null ? request.format() : properties.format();
         String output = request.output() != null ? request.output() : properties.output();
 
-        // Если в запросе передан свой список источников - берем его, иначе - из конфига
+        String modeStr = request.mode() != null ? request.mode().toUpperCase() : "CREATE"; // По умолчанию CREATE
+        WriteMode mode = WriteMode.valueOf(modeStr);
+
         Map<String, List<Map<String, String>>> sources = request.sources() != null
                 ? request.sources()
                 : properties.sources();
 
-        service.startPolling(n, t, format, output, sources);
+        // Передаем mode в сервис
+        service.startPolling(n, t, format, output, mode, sources);
     }
 
     @PostMapping("/stop")

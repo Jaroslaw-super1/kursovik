@@ -2,10 +2,11 @@ package org.example.sources;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.example.core.AggregatedRecord;
+import org.example.model.AggregatedRecord;
 import org.example.http.HttpClientWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -18,6 +19,7 @@ import java.util.Map;
 // Источник курсов валют: запрашивает exchangerate.fun, инвертирует курсы
 // (API отдаёт "сколько валюты за 1 ₽") и переводит золото из унции в грамм.
 // Использован record для автоматического создания конструктора.
+@Component
 public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper) implements DataSource {
 
     private static final Logger log = LoggerFactory.getLogger(ExchangeRateFunSource.class);

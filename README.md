@@ -1,292 +1,239 @@
-# Агрегатор данных из REST API
+последовательными (от запуска до получения данных) и добавил информацию про mode.
+markdown
 
-Консольное Java-приложение, которое опрашивает несколько открытых REST API,
-приводит ответы к единой модели и сохраняет их в файл (JSON или CSV).
-Умеет читать сохранённые файлы, фильтровать данные и выводить их в удобном формате.
+# Многопоточный агрегатор данных из REST API (Этап 2)
+
+Spring Boot приложение, которое в многопоточном режиме опрашивает несколько открытых REST API, приводит ответы к единой модели и потокобезопасно сохраняет их в файл (JSON или CSV).
+Управление опросом (запуск, остановка, настройка) осуществляется через собственный REST API.
 
 ## Содержание
-
 1. [Источники данных](#источники-данных)
-2. [Требования](#требования)
-3. [Сборка](#сборка)
-4. [Команды запуска](#команды-запуска)
-5. [Правила написания команд](#правила-написания-команд)
-6. [Примеры](#примеры)
-7. [Структура проекта](#структура-проекта)
-8. [Форматы данных](#форматы-данных)
-9. [Логирование](#логирование)
+2. [Требования и запуск](#требования-и-запуск)
+3. [Конфигурация](#конфигурация)
+4. [Сценарий работы (Пошаговая инструкция)](#сценарий-работы-пошаговая-инструкция)
+5. [REST-эндпоинты](#rest-эндпоинты)
+6. [Структура проекта](#структура-проекта)
+7. [Архитектурные решения](#архитектурные-решения)
+8. [Логирование](#логирование)
 
 ---
 
 ## Источники данных
 
-| Имя | API | Что получает |
-|---|---|---|
-| `moex` | MOEX ISS | Текущие торги по USD/RUB, CNY/RUB, золоту: цена последней сделки (`LAST`), открытие (`OPEN`), bid/offer, объёмы торгов (`VOLTODAY`, `VALTODAY`), количество сделок (`NUMTRADES`), изменение за день (`change`) |
-| `weather` | 7Timer! | Погода в Санкт-Петербурге: температура, скорость и направление ветра, облачность, тип осадков, время прогноза |
-| `exchangerate` | exchangerate.fun | Курсы к рублю: доллар (`usdRub`), юань (`cnyRub`), золото за грамм (`xauRubPerGram`) |
+| Имя | API | Параметры (примеры) | Что получает |
+|---|---|---|---|
+| `moex` | MOEX ISS | `ticker=USD000UTSTOM` | Текущие торги по валютам и золоту: `LAST`, `OPEN`, `BID`, `OFFER`, объёмы, изменение за день |
+| `weather` | 7Timer! | `city=Saint Petersburg` | Погода: температура, скорость и направление ветра, облачность, осадки |
+| `exchangerate` | exchangerate.fun | `base=RUB` | Курсы к рублю: доллар, юань, золото за грамм |
 
 ---
 
-## Требования
+## Требования и запуск
 
 - **JDK 17** или новее
 - **Gradle** (в проекте есть wrapper — `./gradlew`)
 
-Проверить версию Java:
-
-```bash
-java -version
-```
-
----
-
-## Сборка
-
-Полная сборка с тестами:
-
+**Сборка проекта:**
 ```bash
 ./gradlew clean build
 ```
-
-Только компиляция (быстрее):
-
-```bash
-./gradlew clean compileJava
+Запуск приложения (Spring Boot):
+bash
 ```
-
-Запускаемый скрипт без Gradle (опционально):
-
-```bash
-./gradlew installDist
-# после этого можно запускать так:
-./build/install/aggregator/bin/aggregator --sources=moex --output=data.json --format=json --mode=create
+./gradlew bootRun
 ```
+После запуска сервер будет доступен по адресу http://localhost:8080.
+Конфигурация
 
----
-
-## Команды запуска
-
-Приложение работает в двух режимах:
-
-### Режим опроса (`--sources` + `--output` + `--format` + `--mode`)
-
-Опросить источники и сохранить в файл.
-
-```bash
-./gradlew run --args="--sources=<источники> --output=<файл> --format=<формат> --mode=<режим>"
+Все настройки по умолчанию вынесены в файл src/main/resources/application.yml:
+yaml
 ```
-
-### Режим чтения (`--read`)
-
-Прочитать сохранённый файл и вывести на экран.
-
-```bash
-./gradlew run --args="--read=<файл> [--source=<источник>] [--print=<формат_вывода>]"
+polling:
+  n: 3                  # Максимальное число одновременно выполняемых задач (потоков)
+  t: 10                 # Интервал опроса в секундах (после завершения предыдущего)
+  output: data.json     # Путь к файлу результатов
+  format: json          # Формат по умолчанию (json или csv)
+  sources:              # Наборы параметров запросов (минимум 2 на каждый API)
+    moex:
+      - ticker: USD000UTSTOM
+      - ticker: CNYRUB_TOM
+    weather:
+      - city: "Saint Petersburg"
+      - city: "Moscow"
+    exchangerate:
+      - base: RUB
+      - base: EUR
 ```
+Сценарий работы (Пошаговая инструкция)
 
----
+Выполняйте эти команды строго по порядку в отдельном терминале, пока приложение запущено в другом.
+Шаг 1: Запуск опроса
 
-## Правила написания команд
-
-### Общие правила
-
-1. **Все аргументы передаются через `--args="..."`** — это особенность Gradle-задачи `run`.
-2. **Каждый аргумент начинается с `--`** и имеет вид `--имя=значение`.
-3. **Порядок аргументов не важен** — парсер разбирает их в любом порядке.
-4. **Значения без пробелов** — если в значении нужен пробел, экранируйте его или используйте `%20`.
-5. **Списки источников — через запятую без пробелов**: `--sources=moex,weather`.
-
-### Параметры режима опроса
-
-| Параметр | Обязателен | Допустимые значения | По умолчанию |
-|---|---|---|---|
-| `--sources` | ✅ да | `moex`, `weather`, `exchangerate` (через запятую) | — |
-| `--output` | ✅ да | путь к файлу, например `data.json` | — |
-| `--format` | ✅ да | `json` или `csv` | — |
-| `--mode` | ✅ да | `create` (перезаписать) или `append` (дописать) | — |
-
-### Параметры режима чтения
-
-| Параметр | Обязателен | Допустимые значения | По умолчанию |
-|---|---|---|---|
-| `--read` | ✅ да | путь к файлу (`.json` или `.csv`) | — |
-| `--source` | ❌ нет | `moex`, `weather`, `exchangerate` | показать все |
-| `--print` | ❌ нет | `text`, `json`, `csv`, `raw` | `text` (красивый вывод) |
-
-### Особенности
-
-- **`--read` определяет формат файла по расширению** — отдельный `--format` при чтении не нужен.
-- **`--source` при чтении** фильтрует записи по источнику.
-- **`--print=text`** (по умолчанию) — красивый человекочитаемый отчёт.
-- **`--print=json`** — вывод данных в виде сырого JSON (можно прочитать CSV и вывести как JSON).
-- **`--print=csv`** — вывод данных в формате CSV (можно прочитать JSON и вывести как CSV).
-- **`--print=raw`** — просто выводит содержимое файла «как есть» на экран, без парсинга и форматирования.
-- **`--mode=append`** дописывает записи в существующий файл (файл должен быть создан тем же форматом).
-
----
-
-## Примеры
-
-### JSON
-
-**Опрос и сохранение:**
-
-```bash
-./gradlew run --args="--sources=moex,weather,exchangerate --output=data.json --format=json --mode=create"
+Запускаем опрос с настройками по умолчанию (из application.yml). По умолчанию данные будут дописываться в конец файла (APPEND).
+bash
 ```
-
-**Чтение всего файла (красивый текст по умолчанию):**
-
-```bash
-./gradlew run --args="--read=data.json"
+curl -X POST http://localhost:8080/polling/start
 ```
+Шаг 2: Проверка статуса
 
-**Чтение только MOEX:**
-
-```bash
-./gradlew run --args="--read=data.json --source=moex"
+Убеждаемся, что опрос запустился и работает.
+bash
 ```
-
-**Сырой JSON (если нужно посмотреть структуру файла):**
-
-```bash
-./gradlew run --args="--read=data.json --print=json"
+curl http://localhost:8080/polling/status
 ```
-
-**Сырой текст (как есть):**
-
-```bash
-./gradlew run --args="--read=data.json --print=raw"
+Ожидаемый ответ:
+json
 ```
-
-### CSV
-
-**Опрос и сохранение:**
-
-```bash
-./gradlew run --args="--sources=moex,weather,exchangerate --output=data.csv --format=csv --mode=create"
+{"running":true,"activeSources":["moex","weather","exchangerate"],"n":3,"t":10}
 ```
+Шаг 3: Получение данных
 
-**Чтение всего файла:**
-
-```bash
-./gradlew run --args="--read=data.csv"
+Подождите 10-15 секунд, чтобы потоки успели сделать первый опрос и сохранить данные. Затем запросите их:
+bash
 ```
-
-**Чтение только MOEX:**
-
-```bash
-./gradlew run --args="--read=data.csv --source=moex"
+curl http://localhost:8080/data
 ```
+(Вы увидите JSON-массив с записями от MOEX, погоды и курсов валют).
+Шаг 4: Фильтрация данных
 
-**Дозапись в существующий файл:**
-
-```bash
-./gradlew run --args="--sources=exchangerate --output=data.csv --format=csv --mode=append"
+Получите данные только по конкретному источнику:
+bash
 ```
-
-**Смена формата на лету (читаем CSV, выводим JSON):**
-
-```bash
-./gradlew run --args="--read=data.csv --print=json"
+curl http://localhost:8080/data?source=weather
 ```
+Шаг 5: Остановка опроса
 
----
+Останавливаем потоки и освобождаем ресурсы.
+bash
+```
+curl -X POST http://localhost:8080/polling/stop
+```
+REST-эндпоинты
+Метод	Эндпоинт	Назначение
+POST	/polling/start	Запуск опроса. Тело запроса необязательно.
+POST	/polling/stop	Остановка опроса и освобождение потоков.
+GET	/polling/status	Статус: запущен ли опрос, активные источники, параметры n и t.
+GET	/data	Содержимое файла с результатами. Опциональный параметр ?source=.
+Параметры тела /polling/start
 
-## Структура проекта
+Все поля необязательны. Если поле не передано, берется значение из application.yml.
 
-Проект следует принципам SOLID и разделению ответственности (SoC):
+    n (int) — количество потоков.
 
-```text
+    t (int) — интервал опроса в секундах.
+
+    format (string) — json или csv.
+
+    output (string) — имя файла.
+
+    mode (string) — create (перезаписывать файл при каждом опросе) или append (дописывать историю).
+
+    sources (object) — свои наборы параметров (полностью заменяют конфиг).
+
+Примеры кастомных запросов (curl)
+
+1. Запуск с сохранением истории (APPEND) и своими тикерами:
+bash
+```
+curl -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{
+    "n": 2, 
+    "t": 5, 
+    "mode": "append",
+    "sources": {
+      "moex": [
+        {"ticker": "SBER"}, 
+        {"ticker": "GAZP"}
+      ]
+    }
+  }'
+```
+2. Запуск с перезаписью файла (CREATE) и сохранением в CSV:
+(В файле всегда будут только самые свежие данные)
+bash
+```
+curl -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{"format": "csv", "output": "my_data.csv", "mode": "create"}'
+```
+3. Ошибочный сценарий (409 Conflict):
+Попытка запустить опрос, когда он уже работает, вернет ошибку:
+bash
+```
+curl -X POST http://localhost:8080/polling/start
+# Ответ: {"error": "Polling is already running"}
+```
+4. Ошибочный сценарий (400 Bad Request):
+Передача неверного формата:
+bash
+```
+curl -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{"format": "xml"}'
+# Ответ: {"error": "Unknown format: xml"}
+```
+Структура проекта
+text
+```
 src/main/java/org/example/
-├── cli/                    ← консольный интерфейс
-│   ├── Main.java               — точка входа (сборка зависимостей в Map)
-│   └── CommandParser.java      — разбор аргументов командной строки
-├── commands/               ← сценарии выполнения
-│   ├── Command.java            — общий интерфейс команды
-│   ├── AggregateCommand.java   — сценарий опроса и сохранения
-│   └── ReadCommand.java        — сценарий чтения и вывода
-├── core/                   ← ядро (не зависит от консоли)
-│   ├── Aggregator.java         — опрос источников
-│   └── AggregatedRecord.java  — единая модель (record)
-├── printers/               ← вывод на экран
-│   ├── RecordPrinter.java      — интерфейс вывода
-│   ├── TextRecordPrinter.java  — красивый текстовый вывод (вся логика форматирования)
-│   ├── JsonRecordPrinter.java  — вывод в JSON
-│   └── CsvRecordPrinter.java   — вывод в CSV
-├── sources/                ← реализации источников
-│   ├── DataSource.java         — интерфейс источника
+├── AggregatorApplication.java  — Точка входа Spring Boot
+├── config/
+│   ├── AppConfig.java          — Настройка пула потоков (Bean) и сборка Map
+│   └── GlobalExceptionHandler.java — Обработка 400 и 409 ошибок
+├── controller/
+│   ├── DataController.java     — GET /data
+│   └── PollingController.java  — POST /polling/start, /stop, GET /status
+├── dto/
+│   ├── PollingRequest.java     — DTO для тела старта
+│   └── PollingStatusResponse.java — DTO для статуса
+├── core/
+│   └── AggregatedRecord.java   — Единая модель (record)
+├── scheduler/
+│   ├── PollingScheduler.java   — Управление пулом потоков
+│   └── PollingTask.java        — Задача (Runnable), выполняемая в потоке
+├── service/
+│   └── PollingService.java     — Бизнес-логика (состояние, вызов планировщика)
+├── sources/
+│   ├── DataSource.java         — Интерфейс источника
 │   ├── MoexCurrencySource.java
 │   ├── SevenTimerSource.java
 │   └── ExchangeRateFunSource.java
-├── storage/                ← хранилище
-│   ├── Storage.java            — интерфейс (save, load, readRaw)
-│   ├── JsonStorage.java        — JSON
-│   ├── CsvStorage.java         — CSV (long-format)
+├── storage/
+│   ├── Storage.java            — Интерфейс (save, load, readRaw)
+│   ├── JsonStorage.java        — Потокобезопасная запись JSON
+│   ├── CsvStorage.java         — Потокобезопасная запись CSV
 │   └── WriteMode.java          — CREATE / APPEND
 └── http/
-    └── HttpClientWrapper.java  — единственное место с HTTP-вызовами
+    └── HttpClientWrapper.java  — Единственное место с HTTP-вызовами
 ```
+Архитектурные решения
 
-### Ключевые архитектурные решения
+    Пул потоков объявлен бином: В AppConfig создается ScheduledThreadPoolExecutor. При остановке Spring контекста вызывается destroyMethod = "shutdown", что гарантирует корректное завершение.
 
-- **Composition Root (`Main`)** — единственное место, где создаются объекты. Все зависимости собираются в три `HashMap`: `sources`, `storages`, `printers`.
-- **Паттерн «Стратегия»** — выбор способа вывода (текст, JSON, CSV, сырой файл) осуществляется через хэш-таблицу принтеров. Никаких `if/else` и тернарных операторов для проверки форматов.
-- **Расширяемость** — чтобы добавить новый источник, формат файла или способ вывода, достаточно создать один новый класс и добавить одну строку `put(...)` в `Main`.
-- **Ядро не зависит от консоли** — в пакетах `core`, `sources`, `storage`, `http`, `commands`, `printers` нет `System.out` или `Scanner`.
+    Разделение ответственности (SRP):
 
----
+        Controller — принимает HTTP-запросы.
 
-## Форматы данных
+        PollingService — хранит состояние (запущен/остановлен).
 
-### JSON
+        PollingScheduler — управляет временем и потоками.
 
-Массив объектов `AggregatedRecord`:
+        PollingTask — инкапсулирует логику одного опроса.
 
-```json
-[
-  {
-    "source": "moex",
-    "fetchedAt": "2026-11-08T10:00:00Z",
-    "fields": {
-      "ticker": "USD000UTSTOM",
-      "LAST": 82.5575,
-      "OPEN": 81.9600,
-      "change": 0.5975
-    }
-  }
-]
+    Потокобезопасность: Классы JsonStorage и CsvStorage используют synchronized методы save, чтобы несколько потоков не писали в файл одновременно.
+
+    Внедрение зависимостей (DIP): Все зависимости передаются через конструкторы. Spring собирает реализации DataSource в Map.
+
+    Расширяемость (OCP): Чтобы добавить новый API, достаточно создать класс с @Component, реализующий DataSource.
+
+Логирование
+
+Логи пишутся в консоль и в файл app.log. Каждый опрос логируется двумя строками (с точностью до миллисекунд):
+text
 ```
-
-### CSV (long-format)
-
-Каждая строка — одно поле одной записи. Колонки: `source, fetchedAt, field, value`.
-
-```csv
-source,fetchedAt,field,value
-moex,2026-11-08T10:00:00Z,ticker,USD000UTSTOM
-moex,2026-11-08T10:00:00Z,LAST,82.5575
-moex,2026-11-08T10:00:00Z,OPEN,81.96
-moex,2026-11-08T10:00:00Z,change,0.5975
+14:45:02.123 [START] weather {city=Saint Petersburg}
+14:45:03.456 [END] weather {city=Saint Petersburg} OK
+14:45:04.789 [START] moex {ticker=SBER}
+14:45:05.012 [END] moex {ticker=SBER} ERROR: HTTP 500
 ```
-
-**Почему long-format?** У разных источников разные поля (у MOEX — `LAST/OPEN`, у погоды — `temperature/windSpeed`, у exchangerate — `usdRub/cnyRub`). Long-format позволяет хранить записи с произвольным набором полей без жёсткой схемы.
-
----
-
-## Логирование
-
-Пишется в консоль и в файл `app.log` (в рабочей директории). Формат:
-
-```text
-2026-11-08 10:00:00.123 INFO  org.example.core.Aggregator - Fetching source: moex
-2026-11-08 10:00:01.456 INFO  org.example.core.Aggregator - Source moex returned 3 records
-```
-
-Уровни:
-- `INFO` — старт, опрос источников, сохранение, чтение;
-- `WARN` — неизвестный источник, отсутствующий файл;
-- `ERROR` — ошибка HTTP или парсинга (приложение продолжает работу).
-
----

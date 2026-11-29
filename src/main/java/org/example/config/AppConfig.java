@@ -12,45 +12,46 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-// Класс конфигурации Spring. Здесь мы создаем бины для пула потоков,
-// маппинга источников и хранилищ.
+// @Configuration — говорит Spring: "Это класс с настройками, здесь есть методы-фабрики".
+// @EnableConfigurationProperties — активирует привязку application.yml к record-классу PollingProperties.
 @Configuration
 @EnableConfigurationProperties(AppConfig.PollingProperties.class)
 public class AppConfig {
 
-    // 1. Бин пула потоков (n задач одновременно).
-    // destroyMethod = "shutdown" гарантирует, что при остановке Spring контекста
-    // пул будет корректно закрыт (требование 2 этапа).
+    // @Bean — говорит Spring: "Вызови этот метод один раз при старте и положи результат в контейнер (IoC)".
+    // destroyMethod = "shutdown" — при выключении Spring вызовет метод shutdown() у этого пула, чтобы закрыть потоки.
     @Bean(destroyMethod = "shutdown")
-    public ScheduledExecutorService pollingExecutor(PollingProperties props) {
-        return Executors.newScheduledThreadPool(props.n());
+    public ScheduledThreadPoolExecutor pollingExecutor(PollingProperties props) {
+        // Создаем пул потоков. Spring сам передаст сюда props (из application.yml) благодаря @ConfigurationProperties ниже.
+        return new ScheduledThreadPoolExecutor(props.n());
     }
 
-    // 2. Собираем все реализации DataSource в Map (ключ = имя источника).
-    // Spring автоматически передаст сюда список всех бинов, реализующих DataSource.
+    // @Bean — создает Map, где ключ — имя источника (например, "moex"), значение — сам объект.
+    // Spring автоматически найдет ВСЕ классы, реализующие интерфейс DataSource (@Component), и передаст их сюда в списке sourceList.
     @Bean
     public Map<String, DataSource> dataSources(List<DataSource> sourceList) {
         return sourceList.stream()
                 .collect(Collectors.toMap(DataSource::getName, Function.identity()));
     }
 
-    // 3. Создаем бины хранилищ явно, чтобы передать им ObjectMapper (для JSON).
+    // Создаем хранилище JSON. Spring сам передаст сюда ObjectMapper (он создается автоматически в Spring Boot).
     @Bean
     public JsonStorage jsonStorage(ObjectMapper mapper) {
         return new JsonStorage(mapper);
     }
 
+    // Создаем хранилище CSV.
     @Bean
     public CsvStorage csvStorage() {
         return new CsvStorage();
     }
 
-    // 4. Собираем хранилища в Map (ключ = формат).
+    // Собираем хранилища в Map. Ключ — формат ("json", "csv").
+    // Spring автоматически внедрит сюда созданные выше JsonStorage и CsvStorage.
     @Bean
     public Map<String, Storage> storages(JsonStorage jsonStorage, CsvStorage csvStorage) {
         return Map.of(
@@ -59,7 +60,9 @@ public class AppConfig {
         );
     }
 
-    // 5. Класс для чтения настроек из application.yml
+    // @ConfigurationProperties(prefix = "polling") — магия Spring Boot.
+    // Она берет YAML-файл (application.yml), ищет секцию "polling" и автоматически заполняет поля этого record.
+    // Никакого ручного парсинга YAML писать не нужно.
     @ConfigurationProperties(prefix = "polling")
     public record PollingProperties(
             int n,

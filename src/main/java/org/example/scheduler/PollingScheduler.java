@@ -5,28 +5,33 @@ import org.example.storage.Storage;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Component
 public class PollingScheduler {
-    private ScheduledExecutorService executor;
-    private final List<PollingTask> tasks = new ArrayList<>();
+    private final ScheduledThreadPoolExecutor executor;
+    private final AtomicBoolean running = new AtomicBoolean(false);
+
+    // Внедряем пул потоков, созданный Spring (Бин)
+    public PollingScheduler(ScheduledThreadPoolExecutor executor) {
+        this.executor = executor;
+    }
 
     public void start(int n, int t, Map<String, List<Map<String, String>>> sourceParams,
                       Map<String, DataSource> availableSources, Storage storage, Path outputPath) {
 
-        executor = Executors.newScheduledThreadPool(n);
-        tasks.clear();
-
-        // Защита от null или пустой мапы
-        if (sourceParams == null || sourceParams.isEmpty()) {
-            return;
+        // Если в запросе передали новое n — меняем размер пула
+        if (executor.getCorePoolSize() != n) {
+            executor.setCorePoolSize(n);
         }
+
+        executor.getQueue().clear(); // Очищаем старые задачи
+        running.set(true);           // Включаем флаг
+
+        if (sourceParams == null || sourceParams.isEmpty()) return;
 
         for (Map.Entry<String, List<Map<String, String>>> entry : sourceParams.entrySet()) {
             String sourceName = entry.getKey();
@@ -34,24 +39,15 @@ public class PollingScheduler {
             if (source == null) continue;
 
             for (Map<String, String> params : entry.getValue()) {
-                PollingTask task = new PollingTask(source, params, storage, outputPath, t, executor);
-                tasks.add(task);
-                executor.execute(task); // Первый запуск сразу
+                // Передаем mode в конструктор задачи
+                PollingTask task = new PollingTask(source, params, storage, outputPath, t, executor, running);
+                executor.execute(task);
             }
         }
     }
 
     public void stop() {
-        if (executor != null && !executor.isShutdown()) {
-            executor.shutdown();
-            try {
-                if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
-                    executor.shutdownNow();
-                }
-            } catch (InterruptedException e) {
-                executor.shutdownNow();
-                Thread.currentThread().interrupt();
-            }
-        }
+        running.set(false);            // Говорим задачам больше не перепланироваться
+        executor.getQueue().clear();   // Очищаем очередь
     }
 }

@@ -12,5 +12,6 @@ public record PollingRequest(
         Integer t,
         String format,
         String output,
+        String mode,
         Map<String, List<Map<String, String>>> sources
 ) {}

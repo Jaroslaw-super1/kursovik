@@ -1,4 +1,4 @@
-package org.example.core;
+package org.example.model;
 
 import java.time.Instant;
 import java.util.Map;
