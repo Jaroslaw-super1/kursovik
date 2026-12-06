@@ -5,38 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fe893204-8804-4af2-a270-5b731e264535" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/DataController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/DataController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/PollingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/PollingController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/http/HttpClientWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/http/HttpClientWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/service/PollingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/service/PollingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/build.gradle.kts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/DataController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/DataController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/PollingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/PollingController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/http/HttpClientWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/http/HttpClientWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingScheduler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/service/PollingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/service/PollingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
