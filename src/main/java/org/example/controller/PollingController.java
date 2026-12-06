@@ -35,7 +35,12 @@ public class PollingController {
         String output = request.output() != null ? request.output() : properties.output();
 
         String modeStr = request.mode() != null ? request.mode().toUpperCase() : "CREATE"; // По умолчанию CREATE
-        WriteMode mode = WriteMode.valueOf(modeStr);
+        WriteMode mode;
+        try {
+            mode = WriteMode.valueOf(modeStr);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Unknown mode: " + request.mode());
+        }
 
         Map<String, List<Map<String, String>>> sources = request.sources() != null
                 ? request.sources()

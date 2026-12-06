@@ -1,425 +1,29 @@
-2026-11-20 12:15:31.040 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-20 12:15:31.043 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 12:15:31.723 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 12:15:31.724 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-20 12:15:31.724 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-20 12:15:32.204 INFO  o.example.sources.SevenTimerSource - Got 15278 bytes from 7Timer
-2026-11-20 12:15:32.211 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-20 12:15:32.212 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-20 12:15:32.773 INFO  org.example.model.Aggregator - Source exchangerate returned 1 records
-2026-11-20 12:15:32.843 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=CREATE, format=json)
-2026-11-20 12:15:37.782 INFO  org.example.commands.ReadCommand - Read 1 records from data.json
-2026-11-20 12:16:10.858 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, moex, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-20 12:16:10.860 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 12:16:11.614 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 12:16:11.614 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-20 12:16:11.614 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-20 12:16:12.052 INFO  o.example.sources.SevenTimerSource - Got 15278 bytes from 7Timer
-2026-11-20 12:16:12.060 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-20 12:16:12.060 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 12:16:12.355 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 12:16:12.356 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-20 12:16:12.799 INFO  org.example.model.Aggregator - Source exchangerate returned 1 records
-2026-11-20 12:16:12.873 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=CREATE, format=json)
-2026-11-20 19:09:45.217 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, moex, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-20 19:09:45.219 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:09:45.670 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:09:45.670 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-20 19:09:45.670 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-20 19:09:48.340 INFO  o.example.sources.SevenTimerSource - Got 15268 bytes from 7Timer
-2026-11-20 19:09:48.346 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-20 19:09:48.347 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:09:48.579 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:09:48.579 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-20 19:09:56.769 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, moex, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-20 19:09:56.770 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:09:57.185 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:09:57.185 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-20 19:09:57.186 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-20 19:09:57.436 INFO  o.example.sources.SevenTimerSource - Got 15268 bytes from 7Timer
-2026-11-20 19:09:57.443 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-20 19:09:57.444 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:09:57.507 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:09:57.508 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-20 19:09:57.939 INFO  org.example.model.Aggregator - Source exchangerate returned 1 records
-2026-11-20 19:09:58.012 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=CREATE, format=json)
-2026-11-20 19:10:49.228 INFO  org.example.commands.ReadCommand - Read 1 records from data.json
-2026-11-20 19:10:53.051 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, moex, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-20 19:10:53.053 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:10:54.099 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:10:54.100 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-20 19:10:54.100 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-20 19:10:54.359 INFO  o.example.sources.SevenTimerSource - Got 15268 bytes from 7Timer
-2026-11-20 19:10:54.365 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-20 19:10:54.365 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-20 19:10:54.511 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-20 19:10:54.511 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-20 19:10:54.784 INFO  org.example.model.Aggregator - Source exchangerate returned 1 records
-2026-11-20 19:10:54.863 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=CREATE, format=json)
-2026-11-26 21:01:49.346 INFO  o.example.commands.AggregateCommand - Start aggregation: sources=[moex, weather, exchangerate], output=data.json, format=json, mode=CREATE
-2026-11-26 21:01:49.348 INFO  org.example.model.Aggregator - Fetching source: moex
-2026-11-26 21:01:49.353 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
-java.io.IOException: HTTP request was interrupted
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
-	at org.example.model.Aggregator.aggregate(Aggregator.java:38)
-	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.AggregatorApplication.main(Main.java:66)
-Caused by: java.lang.InterruptedException: null
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
-	... 5 common frames omitted
-2026-11-26 21:01:49.355 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
-java.io.IOException: HTTP request was interrupted
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
-	at org.example.model.Aggregator.aggregate(Aggregator.java:38)
-	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.AggregatorApplication.main(Main.java:66)
-Caused by: java.lang.InterruptedException: null
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
-	... 5 common frames omitted
-2026-11-26 21:01:49.355 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching weather
-java.io.IOException: HTTP request was interrupted
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:62)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:45)
-	at org.example.model.Aggregator.aggregate(Aggregator.java:38)
-	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.AggregatorApplication.main(Main.java:66)
-Caused by: java.lang.InterruptedException: null
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
-	... 5 common frames omitted
-2026-11-26 21:01:49.355 INFO  org.example.model.Aggregator - Source moex returned 3 records
-2026-11-26 21:01:49.355 INFO  org.example.model.Aggregator - Fetching source: weather
-2026-11-26 21:01:49.356 INFO  o.example.sources.SevenTimerSource - Calling 7Timer: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-26 21:01:49.356 ERROR o.example.sources.SevenTimerSource - Network or JSON parsing error while fetching weather
-java.io.IOException: HTTP request was interrupted
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
-	at org.example.sources.SevenTimerSource.fetch(SevenTimerSource.java:47)
-	at org.example.model.Aggregator.aggregate(Aggregator.java:38)
-	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.AggregatorApplication.main(Main.java:66)
-Caused by: java.lang.InterruptedException: null
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
-	... 4 common frames omitted
-2026-11-26 21:01:49.356 INFO  org.example.model.Aggregator - Source weather returned 1 records
-2026-11-26 21:01:49.356 INFO  org.example.model.Aggregator - Fetching source: exchangerate
-2026-11-26 21:01:49.356 ERROR o.e.sources.ExchangeRateFunSource - Network or JSON parsing error while fetching weather
-java.io.IOException: HTTP request was interrupted
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:49)
-	at org.example.sources.ExchangeRateFunSource.fetch(ExchangeRateFunSource.java:42)
-	at org.example.model.Aggregator.aggregate(Aggregator.java:38)
-	at org.example.commands.AggregateCommand.execute(AggregateCommand.java:50)
-	at org.example.AggregatorApplication.main(Main.java:66)
-Caused by: java.lang.InterruptedException: null
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:899)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:36)
-	... 4 common frames omitted
-2026-11-26 21:01:49.356 INFO  org.example.model.Aggregator - Source exchangerate returned 1 records
-2026-11-26 21:01:49.396 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=CREATE, format=json)
-2026-11-27 14:35:15.044 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 42925 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-27 14:35:15.045 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-27 14:35:15.703 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-27 14:35:15.714 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:35:15.715 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-27 14:35:15.716 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-27 14:35:15.749 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-27 14:35:15.749 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 666 ms
-2026-11-27 14:35:15.999 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:35:16.010 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-27 14:35:16.016 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.271 seconds (process running for 1.622)
-2026-11-27 14:35:41.311 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-27 14:35:41.312 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-27 14:35:41.312 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
-2026-11-27 14:35:41.346 ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "java.util.Map.entrySet()" because "sourceParams" is null] with root cause
-java.lang.NullPointerException: Cannot invoke "java.util.Map.entrySet()" because "sourceParams" is null
-	at org.example.scheduler.PollingScheduler.start(PollingScheduler.java:27)
-	at org.example.service.PollingService.startPolling(PollingService.java:35)
-	at org.example.controller.PollingController.start(PollingController.java:21)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
-	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
-	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
-	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
-	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
-	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1272)
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1797)
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-2026-11-27 14:38:32.086 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-27 14:38:32.097 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-27 14:38:39.124 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 43626 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-27 14:38:39.127 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-27 14:38:39.799 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-27 14:38:39.811 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:38:39.813 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-27 14:38:39.813 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-27 14:38:39.845 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-27 14:38:39.845 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 683 ms
-2026-11-27 14:38:40.098 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:38:40.111 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-27 14:38:40.117 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.307 seconds (process running for 1.675)
-2026-11-27 14:38:45.560 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-27 14:38:45.560 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-27 14:38:45.561 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-27 14:39:24.230 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-27 14:39:24.238 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-27 14:40:30.395 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 44484 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-27 14:40:30.398 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-27 14:40:31.202 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-27 14:40:31.215 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:40:31.217 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-27 14:40:31.217 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-27 14:40:31.259 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-27 14:40:31.260 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 816 ms
-2026-11-27 14:40:31.586 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-27 14:40:31.598 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-27 14:40:31.607 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.561 seconds (process running for 2.004)
-2026-11-27 14:40:37.235 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-27 14:40:37.236 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-27 14:40:37.237 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
-2026-11-27 14:41:44.687 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-27 14:41:44.696 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 14:54:53.388 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 5740 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 14:54:53.390 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 14:54:54.196 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 14:54:54.209 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 14:54:54.211 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 14:54:54.211 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 14:54:54.256 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 14:54:54.257 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 822 ms
-2026-11-28 14:54:54.564 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 14:54:54.575 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 14:54:54.584 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.587 seconds (process running for 2.109)
-2026-11-28 14:55:49.379 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 14:55:49.393 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:08:10.978 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 9788 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:08:10.981 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:08:11.918 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:08:11.930 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:08:11.932 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:08:11.932 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:08:11.979 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:08:11.979 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 926 ms
-2026-11-28 15:08:12.436 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:08:12.455 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:08:12.466 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.848 seconds (process running for 2.237)
-2026-11-28 15:08:24.344 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:08:24.345 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:08:24.345 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
-2026-11-28 15:09:51.792 WARN  org.example.storage.JsonStorage - File data.json does not exist, returning empty list
-2026-11-28 15:10:10.473 WARN  org.example.storage.JsonStorage - File data.json does not exist, returning empty list
-2026-11-28 15:11:49.614 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:11:49.627 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:12:41.622 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 10568 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:12:41.625 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:12:42.472 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:12:42.485 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:12:42.488 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:12:42.488 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:12:42.526 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:12:42.527 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 853 ms
-2026-11-28 15:12:42.922 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:12:42.941 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:12:42.951 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.684 seconds (process running for 2.036)
-2026-11-28 15:13:07.967 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:13:07.978 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:15:46.808 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 11025 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:15:46.810 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:15:47.554 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:15:47.565 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:15:47.567 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:15:47.567 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:15:47.599 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:15:47.600 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 748 ms
-2026-11-28 15:15:47.883 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:15:47.895 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:15:47.902 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.417 seconds (process running for 1.803)
-2026-11-28 15:15:50.800 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:15:50.800 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:15:50.801 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:16:46.710 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:16:46.719 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:17:02.012 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 11328 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:17:02.014 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:17:02.843 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:17:02.864 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:17:02.866 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:17:02.867 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:17:02.906 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:17:02.907 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 841 ms
-2026-11-28 15:17:03.219 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:17:03.233 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:17:03.241 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.594 seconds (process running for 1.973)
-2026-11-28 15:17:05.552 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:17:05.552 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:17:05.553 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:18:49.769 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:18:49.779 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:18:53.369 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 11689 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:18:53.372 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:18:54.223 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:18:54.254 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:18:54.256 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:18:54.256 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:18:54.289 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:18:54.290 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 870 ms
-2026-11-28 15:18:54.400 WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'pollingController' defined in file [/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main/org/example/controller/PollingController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'pollingService' defined in file [/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main/org/example/service/PollingService.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'exchangeRateFunSource' defined in file [/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main/org/example/sources/ExchangeRateFunSource.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.example.http.HttpClientWrapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
-2026-11-28 15:18:54.403 INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
-2026-11-28 15:18:54.412 INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-11-28 15:18:54.430 ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
-
-***************************
-APPLICATION FAILED TO START
-***************************
-
-Description:
-
-Parameter 0 of constructor in org.example.sources.ExchangeRateFunSource required a bean of type 'org.example.http.HttpClientWrapper' that could not be found.
-
-
-Action:
-
-Consider defining a bean of type 'org.example.http.HttpClientWrapper' in your configuration.
-
-2026-11-28 15:20:50.944 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 12158 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:20:50.946 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:20:51.932 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:20:51.959 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:20:51.961 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:20:51.962 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:20:52.000 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:20:52.001 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1014 ms
-2026-11-28 15:20:52.456 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:20:52.471 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:20:52.480 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.888 seconds (process running for 2.304)
-2026-11-28 15:21:45.555 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:21:45.555 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:21:45.556 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:23:12.278 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:23:12.284 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:31:11.515 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 13545 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:31:11.518 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:31:12.440 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:31:12.458 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:31:12.461 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:31:12.461 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:31:12.516 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:31:12.517 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 955 ms
-2026-11-28 15:31:12.936 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:31:12.947 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:31:12.955 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.785 seconds (process running for 2.16)
-2026-11-28 15:31:19.296 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:31:19.297 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:31:19.298 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:33:47.124 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:33:47.130 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:34:15.784 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 14134 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:34:15.786 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:34:16.408 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:34:16.419 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:34:16.421 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:34:16.421 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:34:16.455 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:34:16.455 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 639 ms
-2026-11-28 15:34:16.819 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:34:16.830 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:34:16.835 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.328 seconds (process running for 1.627)
-2026-11-28 15:34:49.352 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:34:49.357 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:35:27.816 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 14415 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:35:27.819 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:35:28.773 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:35:28.789 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:35:28.792 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:35:28.793 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:35:28.842 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:35:28.843 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 970 ms
-2026-11-28 15:35:29.339 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:35:29.353 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:35:29.362 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.914 seconds (process running for 2.364)
-2026-11-28 15:35:36.282 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:35:36.282 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:35:36.283 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:37:32.230 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:37:32.239 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:38:59.470 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 14978 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:38:59.473 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:39:00.238 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:39:00.249 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:39:00.251 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:39:00.252 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:39:00.299 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:39:00.300 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 781 ms
-2026-11-28 15:39:00.700 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:39:00.711 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:39:00.719 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.624 seconds (process running for 2.038)
-2026-11-28 15:40:23.256 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:40:23.256 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:40:23.257 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:40:23.297 INFO  PollingLogger - 15:40:23.297 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:40:23.297 INFO  PollingLogger - 15:40:23.297 [START] weather {city=Saint Petersburg}
-2026-11-28 15:40:23.297 INFO  PollingLogger - 15:40:23.297 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:40:23.299 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:40:23.594 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
+2026-12-06 15:30:24.187 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 116528 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
+2026-12-06 15:30:24.189 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-06 15:30:24.927 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-06 15:30:24.939 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-06 15:30:24.941 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-06 15:30:24.941 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-06 15:30:24.997 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-06 15:30:24.998 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 765 ms
+2026-12-06 15:30:25.380 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-06 15:30:25.390 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-06 15:30:25.398 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.556 seconds (process running for 1.979)
+2026-12-06 15:33:39.553 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06 15:33:39.554 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-06 15:33:39.555 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-06 15:33:39.603 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:33:39.603 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:33:39.603 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:33:39.606 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:33:39.877 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -462,14 +66,14 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:23.594 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
+2026-12-06 15:33:39.877 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -512,33 +116,34 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:23.648 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:23.648 INFO  PollingLogger - 15:40:23.648 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:40:23.648 INFO  PollingLogger - 15:40:23.648 [START] weather {city=Moscow}
-2026-11-28 15:40:23.648 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:40:23.736 INFO  org.example.storage.JsonStorage - Saved 2 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:23.736 INFO  PollingLogger - 15:40:23.736 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:40:23.736 INFO  PollingLogger - 15:40:23.736 [START] exchangerate {base=RUB}
-2026-11-28 15:40:25.374 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:40:25.374 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 15:40:25.385 INFO  org.example.storage.JsonStorage - Saved 3 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:25.385 INFO  PollingLogger - 15:40:25.385 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:40:25.385 INFO  PollingLogger - 15:40:25.385 [START] exchangerate {base=RUB}
-2026-11-28 15:40:25.390 INFO  org.example.storage.JsonStorage - Saved 4 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:25.390 INFO  PollingLogger - 15:40:25.390 [END] weather {city=Moscow} OK
-2026-11-28 15:40:25.465 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:25.466 INFO  PollingLogger - 15:40:25.466 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:25.773 INFO  org.example.storage.JsonStorage - Saved 6 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:25.774 INFO  PollingLogger - 15:40:25.774 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:33.648 INFO  PollingLogger - 15:40:33.648 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:40:33.699 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
+2026-12-06 15:33:39.928 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:39.928 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:33:39.928 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:33:39.928 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:33:39.987 INFO  org.example.storage.JsonStorage - Saved 2 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:39.987 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:33:39.987 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:33:40.140 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:33:40.140 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:33:40.156 INFO  org.example.storage.JsonStorage - Saved 3 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:40.156 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:33:40.156 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:33:40.160 INFO  org.example.storage.JsonStorage - Saved 4 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:40.160 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:33:41.742 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:41.743 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:33:41.824 INFO  org.example.storage.JsonStorage - Saved 6 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:41.825 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:33:49.928 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:33:49.988 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:33:50.092 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -581,17 +186,14 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:33.704 INFO  org.example.storage.JsonStorage - Saved 7 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:33.705 INFO  PollingLogger - 15:40:33.705 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:40:33.737 INFO  PollingLogger - 15:40:33.737 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:40:33.787 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
+2026-12-06 15:33:50.095 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -634,33 +236,36 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:33.792 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:33.793 INFO  PollingLogger - 15:40:33.793 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:40:35.385 INFO  PollingLogger - 15:40:35.385 [START] weather {city=Saint Petersburg}
-2026-11-28 15:40:35.386 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:40:35.391 INFO  PollingLogger - 15:40:35.391 [START] weather {city=Moscow}
-2026-11-28 15:40:35.391 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:40:35.466 INFO  PollingLogger - 15:40:35.466 [START] exchangerate {base=RUB}
-2026-11-28 15:40:35.600 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:40:35.604 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 15:40:35.608 INFO  org.example.storage.JsonStorage - Saved 9 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:35.608 INFO  PollingLogger - 15:40:35.608 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:40:35.613 INFO  org.example.storage.JsonStorage - Saved 10 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:35.613 INFO  PollingLogger - 15:40:35.613 [END] weather {city=Moscow} OK
-2026-11-28 15:40:35.642 INFO  org.example.storage.JsonStorage - Saved 11 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:35.642 INFO  PollingLogger - 15:40:35.642 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:35.774 INFO  PollingLogger - 15:40:35.774 [START] exchangerate {base=RUB}
-2026-11-28 15:40:36.008 INFO  org.example.storage.JsonStorage - Saved 12 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:36.008 INFO  PollingLogger - 15:40:36.008 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:43.705 INFO  PollingLogger - 15:40:43.705 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:40:43.755 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
+2026-12-06 15:33:50.100 INFO  org.example.storage.JsonStorage - Saved 7 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:50.101 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:33:50.104 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:50.104 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:33:50.156 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:33:50.157 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:33:50.160 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:33:50.161 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:33:50.663 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:33:50.663 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:33:50.671 INFO  org.example.storage.JsonStorage - Saved 9 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:50.671 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:33:50.676 INFO  org.example.storage.JsonStorage - Saved 10 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:50.676 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:33:51.743 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:33:51.825 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:33:51.929 INFO  org.example.storage.JsonStorage - Saved 11 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:51.930 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:33:51.999 INFO  org.example.storage.JsonStorage - Saved 12 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:33:51.999 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:34:00.102 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:34:00.104 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:34:00.151 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -703,17 +308,14 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:43.759 INFO  org.example.storage.JsonStorage - Saved 13 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:43.760 INFO  PollingLogger - 15:40:43.760 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:40:43.793 INFO  PollingLogger - 15:40:43.793 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:40:43.843 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
+2026-12-06 15:34:00.158 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
 javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:33)
 	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
 	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
@@ -756,622 +358,284 @@ Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to
 	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
 	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
 	... 23 common frames omitted
-2026-11-28 15:40:43.849 INFO  org.example.storage.JsonStorage - Saved 14 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:43.849 INFO  PollingLogger - 15:40:43.849 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:40:45.609 INFO  PollingLogger - 15:40:45.608 [START] weather {city=Saint Petersburg}
-2026-11-28 15:40:45.609 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:40:45.614 INFO  PollingLogger - 15:40:45.614 [START] weather {city=Moscow}
-2026-11-28 15:40:45.614 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:40:45.642 INFO  PollingLogger - 15:40:45.642 [START] exchangerate {base=RUB}
-2026-11-28 15:40:45.821 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:40:45.829 INFO  org.example.storage.JsonStorage - Saved 15 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:45.829 INFO  PollingLogger - 15:40:45.829 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:40:45.835 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 15:40:45.837 INFO  org.example.storage.JsonStorage - Saved 16 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:45.838 INFO  PollingLogger - 15:40:45.838 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:45.842 INFO  org.example.storage.JsonStorage - Saved 17 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:45.842 INFO  PollingLogger - 15:40:45.842 [END] weather {city=Moscow} OK
-2026-11-28 15:40:46.008 INFO  PollingLogger - 15:40:46.008 [START] exchangerate {base=RUB}
-2026-11-28 15:40:46.247 INFO  org.example.storage.JsonStorage - Saved 18 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:46.247 INFO  PollingLogger - 15:40:46.247 [END] exchangerate {base=RUB} OK
-2026-11-28 15:40:53.760 INFO  PollingLogger - 15:40:53.760 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:40:53.813 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
-javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
-	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
-	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
-	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(SSLFlowDelegate.java:1156)
-	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:168)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(SSLFlowDelegate.java:1151)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(SSLFlowDelegate.java:1117)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(SSLFlowDelegate.java:513)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(SSLFlowDelegate.java:283)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(SequentialScheduler.java:182)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(SequentialScheduler.java:149)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207)
-	... 3 common frames omitted
-Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:387)
-	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:241)
-	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:284)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
-	... 18 common frames omitted
-Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
-	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
-	... 23 common frames omitted
-2026-11-28 15:40:53.820 INFO  org.example.storage.JsonStorage - Saved 19 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:53.821 INFO  PollingLogger - 15:40:53.821 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:40:53.849 INFO  PollingLogger - 15:40:53.849 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:40:53.896 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
-javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
-	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
-	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
-	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(SSLFlowDelegate.java:1156)
-	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:168)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(SSLFlowDelegate.java:1151)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(SSLFlowDelegate.java:1117)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(SSLFlowDelegate.java:513)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(SSLFlowDelegate.java:283)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(SequentialScheduler.java:182)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(SequentialScheduler.java:149)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207)
-	... 3 common frames omitted
-Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:387)
-	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:241)
-	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:284)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
-	... 18 common frames omitted
-Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
-	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
-	... 23 common frames omitted
-2026-11-28 15:40:53.901 INFO  org.example.storage.JsonStorage - Saved 20 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:53.901 INFO  PollingLogger - 15:40:53.901 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:40:55.829 INFO  PollingLogger - 15:40:55.829 [START] weather {city=Saint Petersburg}
-2026-11-28 15:40:55.830 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:40:55.838 INFO  PollingLogger - 15:40:55.838 [START] exchangerate {base=RUB}
-2026-11-28 15:40:55.843 INFO  PollingLogger - 15:40:55.843 [START] weather {city=Moscow}
-2026-11-28 15:40:55.843 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:40:56.048 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 15:40:56.052 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:40:56.057 INFO  org.example.storage.JsonStorage - Saved 21 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:56.057 INFO  PollingLogger - 15:40:56.057 [END] weather {city=Moscow} OK
-2026-11-28 15:40:56.062 INFO  org.example.storage.JsonStorage - Saved 22 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:40:56.062 INFO  PollingLogger - 15:40:56.062 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:40:56.248 INFO  PollingLogger - 15:40:56.248 [START] exchangerate {base=RUB}
-2026-11-28 15:41:03.821 INFO  PollingLogger - 15:41:03.821 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:41:03.870 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker USD000UTSTOM
-javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
-	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
-	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
-	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(SSLFlowDelegate.java:1156)
-	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:168)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(SSLFlowDelegate.java:1151)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(SSLFlowDelegate.java:1117)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(SSLFlowDelegate.java:513)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(SSLFlowDelegate.java:283)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(SequentialScheduler.java:182)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(SequentialScheduler.java:149)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207)
-	... 3 common frames omitted
-Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:387)
-	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:241)
-	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:284)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
-	... 18 common frames omitted
-Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
-	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
-	... 23 common frames omitted
-2026-11-28 15:41:03.875 INFO  org.example.storage.JsonStorage - Saved 23 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:41:03.875 INFO  PollingLogger - 15:41:03.875 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:41:03.902 INFO  PollingLogger - 15:41:03.902 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:41:03.946 ERROR o.example.sources.MoexCurrencySource - Network or JSON parsing error while fetching MOEX ticker CNYRUB_TOM
-javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:928)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:39)
-	at org.example.sources.MoexCurrencySource.fetchOne(MoexCurrencySource.java:53)
-	at org.example.sources.MoexCurrencySource.fetch(MoexCurrencySource.java:42)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
-	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
-	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
-	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
-	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(SSLFlowDelegate.java:1156)
-	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:168)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(SSLFlowDelegate.java:1151)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(SSLFlowDelegate.java:1117)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(SSLFlowDelegate.java:513)
-	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(SSLFlowDelegate.java:283)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(SequentialScheduler.java:182)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(SequentialScheduler.java:149)
-	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207)
-	... 3 common frames omitted
-Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:387)
-	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:241)
-	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:284)
-	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
-	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
-	... 18 common frames omitted
-Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
-	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
-	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:299)
-	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:382)
-	... 23 common frames omitted
-2026-11-28 15:41:03.950 INFO  org.example.storage.JsonStorage - Saved 24 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:41:03.950 INFO  PollingLogger - 15:41:03.950 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:41:06.058 INFO  PollingLogger - 15:41:06.058 [START] weather {city=Moscow}
-2026-11-28 15:41:06.058 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:41:06.267 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 15:41:06.270 INFO  org.example.storage.JsonStorage - Saved 25 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:41:06.271 INFO  PollingLogger - 15:41:06.271 [END] weather {city=Moscow} OK
-2026-11-28 15:41:06.271 INFO  PollingLogger - 15:41:06.271 [START] weather {city=Saint Petersburg}
-2026-11-28 15:41:06.271 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:42:15.070 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:42:15.075 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 15:43:08.928 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 15543 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 15:43:08.930 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 15:43:09.684 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 15:43:09.705 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:43:09.707 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 15:43:09.707 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 15:43:09.741 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 15:43:09.741 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 772 ms
-2026-11-28 15:43:10.101 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 15:43:10.112 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 15:43:10.119 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.53 seconds (process running for 1.893)
-2026-11-28 15:43:16.647 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 15:43:16.647 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 15:43:16.648 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 15:43:16.679 INFO  PollingLogger - 15:43:16.679 [START] weather {city=Saint Petersburg}
-2026-11-28 15:43:16.679 INFO  PollingLogger - 15:43:16.678 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:43:16.679 INFO  PollingLogger - 15:43:16.679 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:43:16.681 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:43:17.144 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:43:17.202 INFO  org.example.storage.JsonStorage - Saved 26 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:17.202 INFO  PollingLogger - 15:43:17.202 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:43:17.202 INFO  PollingLogger - 15:43:17.202 [START] weather {city=Moscow}
-2026-11-28 15:43:17.202 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 15:43:17.213 INFO  org.example.storage.JsonStorage - Saved 27 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:17.213 INFO  PollingLogger - 15:43:17.213 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:43:17.213 INFO  PollingLogger - 15:43:17.213 [START] exchangerate {base=RUB}
-2026-11-28 15:43:17.223 INFO  org.example.storage.JsonStorage - Saved 28 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:17.224 INFO  PollingLogger - 15:43:17.223 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:43:17.224 INFO  PollingLogger - 15:43:17.224 [START] exchangerate {base=RUB}
-2026-11-28 15:43:17.504 INFO  org.example.storage.JsonStorage - Saved 29 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:17.504 INFO  PollingLogger - 15:43:17.504 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:17.519 INFO  org.example.storage.JsonStorage - Saved 30 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:17.519 INFO  PollingLogger - 15:43:17.519 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:27.202 INFO  PollingLogger - 15:43:27.202 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:43:27.213 INFO  PollingLogger - 15:43:27.213 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:43:27.268 INFO  org.example.storage.JsonStorage - Saved 31 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:27.268 INFO  PollingLogger - 15:43:27.268 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:43:27.269 INFO  PollingLogger - 15:43:27.269 [START] weather {city=Saint Petersburg}
-2026-11-28 15:43:27.269 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:43:27.274 INFO  org.example.storage.JsonStorage - Saved 32 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:27.274 INFO  PollingLogger - 15:43:27.274 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:43:27.483 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:43:27.496 INFO  org.example.storage.JsonStorage - Saved 33 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:27.496 INFO  PollingLogger - 15:43:27.496 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:43:27.505 INFO  PollingLogger - 15:43:27.505 [START] exchangerate {base=RUB}
-2026-11-28 15:43:27.520 INFO  PollingLogger - 15:43:27.519 [START] exchangerate {base=RUB}
-2026-11-28 15:43:27.730 INFO  org.example.storage.JsonStorage - Saved 34 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:27.730 INFO  PollingLogger - 15:43:27.730 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:27.738 INFO  org.example.storage.JsonStorage - Saved 35 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:27.738 INFO  PollingLogger - 15:43:27.738 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:37.269 INFO  PollingLogger - 15:43:37.269 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:43:37.274 INFO  PollingLogger - 15:43:37.274 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:43:37.320 INFO  org.example.storage.JsonStorage - Saved 36 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:37.320 INFO  PollingLogger - 15:43:37.320 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:43:37.329 INFO  org.example.storage.JsonStorage - Saved 37 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:37.329 INFO  PollingLogger - 15:43:37.329 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:43:37.497 INFO  PollingLogger - 15:43:37.497 [START] weather {city=Saint Petersburg}
-2026-11-28 15:43:37.497 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:43:37.714 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:43:37.722 INFO  org.example.storage.JsonStorage - Saved 38 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:37.722 INFO  PollingLogger - 15:43:37.722 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:43:37.731 INFO  PollingLogger - 15:43:37.731 [START] exchangerate {base=RUB}
-2026-11-28 15:43:37.739 INFO  PollingLogger - 15:43:37.739 [START] exchangerate {base=RUB}
-2026-11-28 15:43:37.972 INFO  org.example.storage.JsonStorage - Saved 39 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:37.972 INFO  PollingLogger - 15:43:37.972 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:37.978 INFO  org.example.storage.JsonStorage - Saved 40 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:37.978 INFO  PollingLogger - 15:43:37.978 [END] exchangerate {base=RUB} OK
-2026-11-28 15:43:47.205 ERROR o.example.sources.SevenTimerSource - Network or JSON parsing error while fetching weather for Moscow
+2026-12-06 15:34:00.159 INFO  org.example.storage.JsonStorage - Saved 13 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:00.159 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:34:00.163 INFO  org.example.storage.JsonStorage - Saved 14 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:00.163 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:34:00.672 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:34:00.672 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:34:00.676 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:34:00.677 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:34:00.893 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:34:00.894 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:34:00.903 INFO  org.example.storage.JsonStorage - Saved 15 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:00.903 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:34:00.911 INFO  org.example.storage.JsonStorage - Saved 16 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:00.911 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:34:01.930 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:34:02.000 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:34:02.107 INFO  org.example.storage.JsonStorage - Saved 17 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:02.107 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:34:02.181 INFO  org.example.storage.JsonStorage - Saved 18 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:34:02.181 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:34:09.395 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-06 15:34:09.403 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-06 15:38:22.905 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 117829 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
+2026-12-06 15:38:22.907 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-06 15:38:23.895 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-06 15:38:23.916 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-06 15:38:23.919 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-06 15:38:23.919 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-06 15:38:23.989 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-06 15:38:23.991 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1033 ms
+2026-12-06 15:38:24.545 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-06 15:38:24.559 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-06 15:38:24.569 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 2.055 seconds (process running for 2.533)
+2026-12-06 15:38:31.621 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06 15:38:31.622 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-06 15:38:31.623 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-06 15:38:31.659 INFO  org.example.service.PollingService - Deleted existing file for CREATE mode: data.json
+2026-12-06 15:38:31.661 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:38:31.661 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:38:31.661 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:38:31.662 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:38:32.044 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:38:32.069 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:32.070 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:38:32.070 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:38:32.070 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:38:32.100 INFO  org.example.storage.JsonStorage - Saved 2 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:32.100 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:38:32.100 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:38:32.102 INFO  org.example.storage.JsonStorage - Saved 3 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:32.102 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:38:32.102 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:38:32.558 INFO  org.example.storage.JsonStorage - Saved 4 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:32.559 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:38:32.568 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:32.569 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:38:42.070 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:38:42.100 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:38:42.124 INFO  org.example.storage.JsonStorage - Saved 6 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:42.124 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:38:42.125 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:38:42.125 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:38:42.166 INFO  org.example.storage.JsonStorage - Saved 7 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:42.166 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:38:42.355 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:38:42.363 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:42.364 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:38:42.559 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:38:42.569 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:38:42.790 INFO  org.example.storage.JsonStorage - Saved 9 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:42.791 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:38:42.796 INFO  org.example.storage.JsonStorage - Saved 10 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:42.796 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:38:52.125 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:38:52.167 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:38:52.179 INFO  org.example.storage.JsonStorage - Saved 11 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:52.179 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:38:52.213 INFO  org.example.storage.JsonStorage - Saved 12 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:52.214 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:38:52.364 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:38:52.365 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:38:52.735 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:38:52.744 INFO  org.example.storage.JsonStorage - Saved 13 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:52.744 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:38:52.791 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:38:52.797 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:38:52.970 INFO  org.example.storage.JsonStorage - Saved 14 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:52.970 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:38:52.977 INFO  org.example.storage.JsonStorage - Saved 15 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:38:52.978 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:02.072 ERROR o.example.sources.SevenTimerSource - Network or JSON parsing error while fetching weather for Moscow
 java.net.http.HttpTimeoutException: request timed out
 	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:921)
 	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:61)
+	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:60)
 	at org.example.sources.SevenTimerSource.fetch(SevenTimerSource.java:60)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:33)
+	at org.example.scheduler.PollingTask.run(PollingTask.java:29)
 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
 	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-2026-11-28 15:43:47.210 INFO  org.example.storage.JsonStorage - Saved 41 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:47.210 INFO  PollingLogger - 15:43:47.210 [END] weather {city=Moscow} OK
-2026-11-28 15:43:47.321 INFO  PollingLogger - 15:43:47.320 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 15:43:47.329 INFO  PollingLogger - 15:43:47.329 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 15:43:47.380 INFO  org.example.storage.JsonStorage - Saved 42 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:47.380 INFO  PollingLogger - 15:43:47.380 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 15:43:47.388 INFO  org.example.storage.JsonStorage - Saved 43 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:47.388 INFO  PollingLogger - 15:43:47.388 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 15:43:47.722 INFO  PollingLogger - 15:43:47.722 [START] weather {city=Saint Petersburg}
-2026-11-28 15:43:47.723 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 15:43:47.943 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 15:43:47.951 INFO  org.example.storage.JsonStorage - Saved 44 records to data.json (mode=APPEND, format=json)
-2026-11-28 15:43:47.951 INFO  PollingLogger - 15:43:47.951 [END] weather {city=Saint Petersburg} OK
-2026-11-28 15:43:47.973 INFO  PollingLogger - 15:43:47.973 [START] exchangerate {base=RUB}
-2026-11-28 15:43:47.979 INFO  PollingLogger - 15:43:47.979 [START] exchangerate {base=RUB}
-2026-11-28 15:43:54.410 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 15:43:54.417 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 16:04:19.109 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 18439 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 16:04:19.111 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 16:04:19.849 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 16:04:19.860 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 16:04:19.862 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 16:04:19.862 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 16:04:19.915 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 16:04:19.916 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 761 ms
-2026-11-28 16:04:20.326 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 16:04:20.337 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 16:04:20.344 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.63 seconds (process running for 2.081)
-2026-11-28 16:04:31.096 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 16:04:31.096 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 16:04:31.097 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 16:04:31.134 INFO  PollingLogger - 16:04:31.134 [START] weather {city=Saint Petersburg}
-2026-11-28 16:04:31.134 INFO  PollingLogger - 16:04:31.133 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:04:31.133 INFO  PollingLogger - 16:04:31.133 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:04:31.135 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:04:31.530 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 16:04:31.548 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:31.549 INFO  PollingLogger - 16:04:31.549 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:04:31.549 INFO  PollingLogger - 16:04:31.549 [START] weather {city=Moscow}
-2026-11-28 16:04:31.549 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 16:04:31.550 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:31.550 INFO  PollingLogger - 16:04:31.550 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:04:31.550 INFO  PollingLogger - 16:04:31.550 [START] exchangerate {base=RUB}
-2026-11-28 16:04:31.551 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:31.551 INFO  PollingLogger - 16:04:31.551 [END] weather {city=Saint Petersburg} OK
-2026-11-28 16:04:31.551 INFO  PollingLogger - 16:04:31.551 [START] exchangerate {base=RUB}
-2026-11-28 16:04:32.000 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:32.001 INFO  PollingLogger - 16:04:32.001 [END] exchangerate {base=RUB} OK
-2026-11-28 16:04:32.094 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:32.094 INFO  PollingLogger - 16:04:32.094 [END] exchangerate {base=RUB} OK
-2026-11-28 16:04:41.549 INFO  PollingLogger - 16:04:41.549 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:04:41.551 INFO  PollingLogger - 16:04:41.550 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:04:41.597 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:41.598 INFO  PollingLogger - 16:04:41.598 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:04:41.598 INFO  PollingLogger - 16:04:41.598 [START] weather {city=Saint Petersburg}
-2026-11-28 16:04:41.598 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:04:41.599 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:41.599 INFO  PollingLogger - 16:04:41.599 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:04:41.828 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 16:04:41.831 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:41.832 INFO  PollingLogger - 16:04:41.832 [END] weather {city=Saint Petersburg} OK
-2026-11-28 16:04:42.001 INFO  PollingLogger - 16:04:42.001 [START] exchangerate {base=RUB}
-2026-11-28 16:04:42.095 INFO  PollingLogger - 16:04:42.095 [START] exchangerate {base=RUB}
-2026-11-28 16:04:42.181 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:42.181 INFO  PollingLogger - 16:04:42.181 [END] exchangerate {base=RUB} OK
-2026-11-28 16:04:42.265 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:42.265 INFO  PollingLogger - 16:04:42.265 [END] exchangerate {base=RUB} OK
-2026-11-28 16:04:51.598 INFO  PollingLogger - 16:04:51.598 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:04:51.600 INFO  PollingLogger - 16:04:51.599 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:04:51.642 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:51.643 INFO  PollingLogger - 16:04:51.643 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:04:51.644 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:51.644 INFO  PollingLogger - 16:04:51.644 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:04:51.832 INFO  PollingLogger - 16:04:51.832 [START] weather {city=Saint Petersburg}
-2026-11-28 16:04:51.833 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:04:52.057 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 16:04:52.060 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:52.061 INFO  PollingLogger - 16:04:52.061 [END] weather {city=Saint Petersburg} OK
-2026-11-28 16:04:52.181 INFO  PollingLogger - 16:04:52.181 [START] exchangerate {base=RUB}
-2026-11-28 16:04:52.266 INFO  PollingLogger - 16:04:52.266 [START] exchangerate {base=RUB}
-2026-11-28 16:04:52.366 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:52.367 INFO  PollingLogger - 16:04:52.367 [END] exchangerate {base=RUB} OK
-2026-11-28 16:04:52.443 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:04:52.443 INFO  PollingLogger - 16:04:52.443 [END] exchangerate {base=RUB} OK
-2026-11-28 16:05:01.553 ERROR o.example.sources.SevenTimerSource - Network or JSON parsing error while fetching weather for Moscow
-java.net.http.HttpTimeoutException: request timed out
-	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:921)
-	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
-	at org.example.http.HttpClientWrapper.get(HttpClientWrapper.java:61)
-	at org.example.sources.SevenTimerSource.fetch(SevenTimerSource.java:60)
-	at org.example.scheduler.PollingTask.run(PollingTask.java:34)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-2026-11-28 16:05:01.555 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:01.556 INFO  PollingLogger - 16:05:01.556 [END] weather {city=Moscow} OK
-2026-11-28 16:05:01.643 INFO  PollingLogger - 16:05:01.643 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:05:01.645 INFO  PollingLogger - 16:05:01.645 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:05:01.690 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:01.691 INFO  PollingLogger - 16:05:01.691 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:05:01.692 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:01.693 INFO  PollingLogger - 16:05:01.693 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:05:02.062 INFO  PollingLogger - 16:05:02.061 [START] weather {city=Saint Petersburg}
-2026-11-28 16:05:02.062 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:05:02.293 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 16:05:02.296 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:02.296 INFO  PollingLogger - 16:05:02.296 [END] weather {city=Saint Petersburg} OK
-2026-11-28 16:05:02.367 INFO  PollingLogger - 16:05:02.367 [START] exchangerate {base=RUB}
-2026-11-28 16:05:02.444 INFO  PollingLogger - 16:05:02.444 [START] exchangerate {base=RUB}
-2026-11-28 16:05:02.571 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:02.572 INFO  PollingLogger - 16:05:02.572 [END] exchangerate {base=RUB} OK
-2026-11-28 16:05:02.652 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=CREATE, format=json)
-2026-11-28 16:05:02.652 INFO  PollingLogger - 16:05:02.652 [END] exchangerate {base=RUB} OK
-2026-11-28 16:05:16.247 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 16:05:16.253 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-28 16:12:37.992 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 19594 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-28 16:12:37.995 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-28 16:12:38.853 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-28 16:12:38.866 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-28 16:12:38.868 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-28 16:12:38.869 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-28 16:12:38.908 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-28 16:12:38.909 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 868 ms
-2026-11-28 16:12:39.322 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-28 16:12:39.335 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-28 16:12:39.343 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.722 seconds (process running for 2.138)
-2026-11-28 16:13:06.517 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28 16:13:06.518 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-28 16:13:06.519 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-28 16:13:06.623 INFO  org.example.service.PollingService - Deleted existing file for CREATE mode: data.json
-2026-11-28 16:13:06.625 INFO  PollingLogger - 16:13:06.625 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:13:06.625 INFO  PollingLogger - 16:13:06.625 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:13:06.625 INFO  PollingLogger - 16:13:06.625 [START] weather {city=Saint Petersburg}
-2026-11-28 16:13:06.626 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:13:07.053 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.053 INFO  PollingLogger - 16:13:07.053 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:13:07.053 INFO  PollingLogger - 16:13:07.053 [START] weather {city=Moscow}
-2026-11-28 16:13:07.053 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 16:13:07.060 INFO  org.example.storage.JsonStorage - Saved 2 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.061 INFO  PollingLogger - 16:13:07.061 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:13:07.061 INFO  PollingLogger - 16:13:07.061 [START] exchangerate {base=RUB}
-2026-11-28 16:13:07.067 INFO  o.example.sources.SevenTimerSource - Got 15237 bytes from 7Timer
-2026-11-28 16:13:07.072 INFO  org.example.storage.JsonStorage - Saved 3 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.072 INFO  PollingLogger - 16:13:07.072 [END] weather {city=Saint Petersburg} OK
-2026-11-28 16:13:07.072 INFO  PollingLogger - 16:13:07.072 [START] exchangerate {base=RUB}
-2026-11-28 16:13:07.276 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 16:13:07.283 INFO  org.example.storage.JsonStorage - Saved 4 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.283 INFO  PollingLogger - 16:13:07.283 [END] weather {city=Moscow} OK
-2026-11-28 16:13:07.553 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.553 INFO  PollingLogger - 16:13:07.553 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:07.556 INFO  org.example.storage.JsonStorage - Saved 6 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:07.556 INFO  PollingLogger - 16:13:07.556 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:12.054 INFO  PollingLogger - 16:13:12.054 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:13:12.061 INFO  PollingLogger - 16:13:12.061 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:13:12.072 INFO  PollingLogger - 16:13:12.072 [START] weather {city=Saint Petersburg}
-2026-11-28 16:13:12.073 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-28 16:13:12.105 INFO  org.example.storage.JsonStorage - Saved 7 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:12.105 INFO  PollingLogger - 16:13:12.105 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:13:12.111 INFO  org.example.storage.JsonStorage - Saved 8 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:12.112 INFO  PollingLogger - 16:13:12.112 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:13:12.283 INFO  PollingLogger - 16:13:12.283 [START] weather {city=Moscow}
-2026-11-28 16:13:12.284 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 16:13:12.517 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 16:13:12.525 INFO  org.example.storage.JsonStorage - Saved 9 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:12.525 INFO  PollingLogger - 16:13:12.525 [END] weather {city=Moscow} OK
-2026-11-28 16:13:12.553 INFO  PollingLogger - 16:13:12.553 [START] exchangerate {base=RUB}
-2026-11-28 16:13:12.557 INFO  PollingLogger - 16:13:12.557 [START] exchangerate {base=RUB}
-2026-11-28 16:13:12.772 INFO  org.example.storage.JsonStorage - Saved 10 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:12.772 INFO  PollingLogger - 16:13:12.772 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:12.778 INFO  org.example.storage.JsonStorage - Saved 11 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:12.779 INFO  PollingLogger - 16:13:12.779 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:17.105 INFO  PollingLogger - 16:13:17.105 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:13:17.112 INFO  PollingLogger - 16:13:17.112 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:13:17.163 INFO  org.example.storage.JsonStorage - Saved 12 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:17.163 INFO  PollingLogger - 16:13:17.163 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:13:17.171 INFO  org.example.storage.JsonStorage - Saved 13 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:17.171 INFO  PollingLogger - 16:13:17.171 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:13:17.526 INFO  PollingLogger - 16:13:17.526 [START] weather {city=Moscow}
-2026-11-28 16:13:17.526 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 16:13:17.754 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 16:13:17.766 INFO  org.example.storage.JsonStorage - Saved 14 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:17.766 INFO  PollingLogger - 16:13:17.766 [END] weather {city=Moscow} OK
-2026-11-28 16:13:17.772 INFO  PollingLogger - 16:13:17.772 [START] exchangerate {base=RUB}
-2026-11-28 16:13:17.779 INFO  PollingLogger - 16:13:17.779 [START] exchangerate {base=RUB}
-2026-11-28 16:13:17.994 INFO  org.example.storage.JsonStorage - Saved 15 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:17.995 INFO  PollingLogger - 16:13:17.995 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:18.003 INFO  org.example.storage.JsonStorage - Saved 16 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:18.003 INFO  PollingLogger - 16:13:18.003 [END] exchangerate {base=RUB} OK
-2026-11-28 16:13:22.164 INFO  PollingLogger - 16:13:22.164 [START] moex {ticker=CNYRUB_TOM}
-2026-11-28 16:13:22.172 INFO  PollingLogger - 16:13:22.172 [START] moex {ticker=USD000UTSTOM}
-2026-11-28 16:13:22.218 INFO  org.example.storage.JsonStorage - Saved 17 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:22.218 INFO  PollingLogger - 16:13:22.218 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-28 16:13:22.225 INFO  org.example.storage.JsonStorage - Saved 18 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:22.226 INFO  PollingLogger - 16:13:22.226 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-28 16:13:22.766 INFO  PollingLogger - 16:13:22.766 [START] weather {city=Moscow}
-2026-11-28 16:13:22.767 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-28 16:13:22.995 INFO  o.example.sources.SevenTimerSource - Got 15223 bytes from 7Timer
-2026-11-28 16:13:22.995 INFO  PollingLogger - 16:13:22.995 [START] exchangerate {base=RUB}
-2026-11-28 16:13:23.005 INFO  org.example.storage.JsonStorage - Saved 19 records to data.json (mode=APPEND, format=json)
-2026-11-28 16:13:23.005 INFO  PollingLogger - 16:13:23.005 [END] weather {city=Moscow} OK
-2026-11-28 16:13:23.005 INFO  PollingLogger - 16:13:23.005 [START] exchangerate {base=RUB}
-2026-11-28 16:24:28.509 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-28 16:24:28.516 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 10:50:03.457 INFO  org.example.AggregatorApplication - Starting AggregatorApplication using Java 25.0.4.1 with PID 7221 (/home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik/build/classes/java/main started by jar in /home/jar/000_My/000_политех/001_папки/013_Java/002 практика/000_kursovik)
-2026-11-29 10:50:03.460 INFO  org.example.AggregatorApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 10:50:04.280 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 10:50:04.292 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 10:50:04.294 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 10:50:04.294 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-11-29 10:50:04.335 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-11-29 10:50:04.336 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 813 ms
-2026-11-29 10:50:04.751 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 10:50:04.764 INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 10:50:04.772 INFO  org.example.AggregatorApplication - Started AggregatorApplication in 1.823 seconds (process running for 2.22)
-2026-11-29 10:50:07.270 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-29 10:50:07.271 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-29 10:50:07.272 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-29 10:50:07.304 INFO  PollingLogger - 10:50:07.304 [START] moex {ticker=USD000UTSTOM}
-2026-11-29 10:50:07.304 INFO  PollingLogger - 10:50:07.304 [START] moex {ticker=CNYRUB_TOM}
-2026-11-29 10:50:07.305 INFO  PollingLogger - 10:50:07.304 [START] weather {city=Saint Petersburg}
-2026-11-29 10:50:07.307 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-29 10:50:07.655 INFO  org.example.storage.CsvStorage - Saved 1 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:07.656 INFO  PollingLogger - 10:50:07.656 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-29 10:50:07.656 INFO  PollingLogger - 10:50:07.656 [START] weather {city=Moscow}
-2026-11-29 10:50:07.656 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-29 10:50:07.661 INFO  org.example.storage.CsvStorage - Saved 2 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:07.662 INFO  PollingLogger - 10:50:07.662 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-29 10:50:07.662 INFO  PollingLogger - 10:50:07.662 [START] exchangerate {base=RUB}
-2026-11-29 10:50:08.037 INFO  o.example.sources.SevenTimerSource - Got 15207 bytes from 7Timer
-2026-11-29 10:50:08.038 INFO  o.example.sources.SevenTimerSource - Got 15253 bytes from 7Timer
-2026-11-29 10:50:08.045 INFO  org.example.storage.CsvStorage - Saved 3 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:08.045 INFO  PollingLogger - 10:50:08.045 [END] weather {city=Saint Petersburg} OK
-2026-11-29 10:50:08.045 INFO  PollingLogger - 10:50:08.045 [START] exchangerate {base=RUB}
-2026-11-29 10:50:08.048 INFO  org.example.storage.CsvStorage - Saved 4 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:08.048 INFO  PollingLogger - 10:50:08.048 [END] weather {city=Moscow} OK
-2026-11-29 10:50:08.135 INFO  org.example.storage.CsvStorage - Saved 5 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:08.136 INFO  PollingLogger - 10:50:08.136 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:08.474 INFO  org.example.storage.CsvStorage - Saved 6 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:08.475 INFO  PollingLogger - 10:50:08.475 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:17.656 INFO  PollingLogger - 10:50:17.656 [START] moex {ticker=CNYRUB_TOM}
-2026-11-29 10:50:17.662 INFO  PollingLogger - 10:50:17.662 [START] moex {ticker=USD000UTSTOM}
-2026-11-29 10:50:17.708 INFO  org.example.storage.CsvStorage - Saved 7 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:17.708 INFO  PollingLogger - 10:50:17.708 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-29 10:50:17.716 INFO  org.example.storage.CsvStorage - Saved 8 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:17.716 INFO  PollingLogger - 10:50:17.716 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-29 10:50:18.046 INFO  PollingLogger - 10:50:18.046 [START] weather {city=Saint Petersburg}
-2026-11-29 10:50:18.046 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-29 10:50:18.048 INFO  PollingLogger - 10:50:18.048 [START] weather {city=Moscow}
-2026-11-29 10:50:18.049 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-29 10:50:18.136 INFO  PollingLogger - 10:50:18.136 [START] exchangerate {base=RUB}
-2026-11-29 10:50:18.274 INFO  o.example.sources.SevenTimerSource - Got 15207 bytes from 7Timer
-2026-11-29 10:50:18.277 INFO  o.example.sources.SevenTimerSource - Got 15253 bytes from 7Timer
-2026-11-29 10:50:18.291 INFO  org.example.storage.CsvStorage - Saved 9 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:18.291 INFO  PollingLogger - 10:50:18.291 [END] weather {city=Moscow} OK
-2026-11-29 10:50:18.302 INFO  org.example.storage.CsvStorage - Saved 10 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:18.303 INFO  PollingLogger - 10:50:18.303 [END] weather {city=Saint Petersburg} OK
-2026-11-29 10:50:18.311 INFO  org.example.storage.CsvStorage - Saved 11 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:18.311 INFO  PollingLogger - 10:50:18.311 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:18.475 INFO  PollingLogger - 10:50:18.475 [START] exchangerate {base=RUB}
-2026-11-29 10:50:18.715 INFO  org.example.storage.CsvStorage - Saved 12 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:18.715 INFO  PollingLogger - 10:50:18.715 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:27.708 INFO  PollingLogger - 10:50:27.708 [START] moex {ticker=CNYRUB_TOM}
-2026-11-29 10:50:27.716 INFO  PollingLogger - 10:50:27.716 [START] moex {ticker=USD000UTSTOM}
-2026-11-29 10:50:27.773 INFO  org.example.storage.CsvStorage - Saved 13 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:27.773 INFO  PollingLogger - 10:50:27.773 [END] moex {ticker=USD000UTSTOM} OK
-2026-11-29 10:50:27.786 INFO  org.example.storage.CsvStorage - Saved 14 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:27.786 INFO  PollingLogger - 10:50:27.786 [END] moex {ticker=CNYRUB_TOM} OK
-2026-11-29 10:50:28.291 INFO  PollingLogger - 10:50:28.291 [START] weather {city=Moscow}
-2026-11-29 10:50:28.292 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
-2026-11-29 10:50:28.303 INFO  PollingLogger - 10:50:28.303 [START] weather {city=Saint Petersburg}
-2026-11-29 10:50:28.304 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
-2026-11-29 10:50:28.312 INFO  PollingLogger - 10:50:28.312 [START] exchangerate {base=RUB}
-2026-11-29 10:50:28.492 INFO  org.example.storage.CsvStorage - Saved 15 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:28.492 INFO  PollingLogger - 10:50:28.492 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:28.514 INFO  o.example.sources.SevenTimerSource - Got 15207 bytes from 7Timer
-2026-11-29 10:50:28.522 INFO  org.example.storage.CsvStorage - Saved 16 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:28.522 INFO  PollingLogger - 10:50:28.522 [END] weather {city=Moscow} OK
-2026-11-29 10:50:28.531 INFO  o.example.sources.SevenTimerSource - Got 15253 bytes from 7Timer
-2026-11-29 10:50:28.538 INFO  org.example.storage.CsvStorage - Saved 17 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:28.539 INFO  PollingLogger - 10:50:28.539 [END] weather {city=Saint Petersburg} OK
-2026-11-29 10:50:28.715 INFO  PollingLogger - 10:50:28.715 [START] exchangerate {base=RUB}
-2026-11-29 10:50:28.952 INFO  org.example.storage.CsvStorage - Saved 18 records to data.csv (mode=APPEND, format=csv)
-2026-11-29 10:50:28.952 INFO  PollingLogger - 10:50:28.952 [END] exchangerate {base=RUB} OK
-2026-11-29 10:50:43.933 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 10:50:43.938 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-06 15:39:02.083 INFO  org.example.storage.JsonStorage - Saved 16 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:02.083 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:02.180 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:02.214 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:02.247 INFO  org.example.storage.JsonStorage - Saved 17 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:02.247 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:02.268 INFO  org.example.storage.JsonStorage - Saved 18 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:02.268 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:02.744 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:39:02.745 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:39:02.971 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:02.978 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:03.070 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:39:03.077 INFO  org.example.storage.JsonStorage - Saved 19 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:03.077 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:39:03.683 INFO  org.example.storage.JsonStorage - Saved 20 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:03.684 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:03.690 INFO  org.example.storage.JsonStorage - Saved 21 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:03.690 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:12.084 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:39:12.084 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:39:12.248 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:12.269 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:12.312 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:39:12.316 INFO  org.example.storage.JsonStorage - Saved 22 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:12.316 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:12.324 INFO  org.example.storage.JsonStorage - Saved 23 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:12.325 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:12.335 INFO  org.example.storage.JsonStorage - Saved 24 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:12.335 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:13.077 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:39:13.078 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:39:13.684 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:13.690 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:14.027 INFO  org.example.storage.JsonStorage - Saved 25 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:14.027 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:14.034 INFO  org.example.storage.JsonStorage - Saved 26 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:14.035 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:22.317 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:22.325 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:39:22.326 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:39:22.370 INFO  org.example.storage.JsonStorage - Saved 27 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:22.370 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:22.370 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:22.428 INFO  org.example.storage.JsonStorage - Saved 28 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:22.428 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:22.558 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:39:22.565 INFO  org.example.storage.JsonStorage - Saved 29 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:22.565 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:24.028 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:24.035 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:24.265 INFO  org.example.storage.JsonStorage - Saved 30 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:24.265 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:24.273 INFO  org.example.storage.JsonStorage - Saved 31 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:24.273 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:32.370 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:32.428 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:32.457 INFO  org.example.storage.JsonStorage - Saved 32 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:32.457 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:32.476 INFO  org.example.storage.JsonStorage - Saved 33 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:32.476 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:32.565 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:39:32.566 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:39:32.786 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:39:32.793 INFO  org.example.storage.JsonStorage - Saved 34 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:32.793 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:34.265 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:34.273 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:34.504 INFO  org.example.storage.JsonStorage - Saved 35 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:34.504 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:34.509 INFO  org.example.storage.JsonStorage - Saved 36 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:34.509 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:42.458 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:42.476 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:42.508 INFO  org.example.storage.JsonStorage - Saved 37 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:42.509 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:42.522 INFO  org.example.storage.JsonStorage - Saved 38 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:42.522 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:42.794 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:39:42.794 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:39:43.025 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:39:43.032 INFO  org.example.storage.JsonStorage - Saved 39 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:43.032 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:44.505 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:44.509 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:44.752 INFO  org.example.storage.JsonStorage - Saved 40 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:44.752 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:44.755 INFO  org.example.storage.JsonStorage - Saved 41 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:44.755 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:39:52.509 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:39:52.523 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:39:52.560 INFO  org.example.storage.JsonStorage - Saved 42 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:52.560 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:39:52.807 INFO  org.example.storage.JsonStorage - Saved 43 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:52.807 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:39:53.032 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:39:53.033 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:39:53.251 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:39:53.256 INFO  org.example.storage.JsonStorage - Saved 44 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:53.256 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:39:54.753 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:39:54.755 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:39:54.922 INFO  org.example.storage.JsonStorage - Saved 45 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:54.923 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:39:54.931 INFO  org.example.storage.JsonStorage - Saved 46 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:39:54.931 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:40:02.560 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:40:02.615 INFO  org.example.storage.JsonStorage - Saved 47 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:02.616 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:40:02.808 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:40:02.856 INFO  org.example.storage.JsonStorage - Saved 48 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:02.856 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:40:03.257 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:40:03.257 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:40:03.474 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:40:03.478 INFO  org.example.storage.JsonStorage - Saved 49 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:03.479 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:40:04.923 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:40:04.932 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:40:05.225 INFO  org.example.storage.JsonStorage - Saved 50 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:05.226 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:40:05.229 INFO  org.example.storage.JsonStorage - Saved 51 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:05.230 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:40:12.616 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:40:12.671 INFO  org.example.storage.JsonStorage - Saved 52 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:12.671 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:40:12.856 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:40:12.889 INFO  org.example.storage.JsonStorage - Saved 53 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:12.889 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:40:13.479 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:40:13.479 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:40:13.701 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:40:13.705 INFO  org.example.storage.JsonStorage - Saved 54 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:13.706 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:40:15.226 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:40:15.230 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:40:15.464 INFO  org.example.storage.JsonStorage - Saved 55 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:15.465 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:40:15.470 INFO  org.example.storage.JsonStorage - Saved 56 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:40:15.470 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:44:35.385 INFO  org.example.service.PollingService - Deleted existing file for CREATE mode: data.json
+2026-12-06 15:44:35.385 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:44:35.385 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:44:35.456 INFO  org.example.storage.JsonStorage - Saved 1 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:35.456 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:44:35.457 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:44:35.457 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:44:35.461 INFO  org.example.storage.JsonStorage - Saved 2 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:35.461 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:44:35.461 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:44:35.461 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:44:36.179 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:44:36.181 INFO  o.example.sources.SevenTimerSource - Got 15326 bytes from 7Timer
+2026-12-06 15:44:36.181 INFO  org.example.storage.JsonStorage - Saved 3 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:36.181 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:44:36.182 INFO  PollingLogger - [START] exchangerate {base=RUB}
+2026-12-06 15:44:36.183 INFO  org.example.storage.JsonStorage - Saved 4 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:36.183 INFO  PollingLogger - [END] weather {city=Moscow} OK
+2026-12-06 15:44:36.183 INFO  PollingLogger - [START] exchangerate {base=EUR}
+2026-12-06 15:44:36.685 INFO  org.example.storage.JsonStorage - Saved 5 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:36.686 INFO  PollingLogger - [END] exchangerate {base=RUB} OK
+2026-12-06 15:44:36.687 INFO  org.example.storage.JsonStorage - Saved 6 records to data.json (mode=APPEND, format=json)
+2026-12-06 15:44:36.687 INFO  PollingLogger - [END] exchangerate {base=EUR} OK
+2026-12-06 15:48:35.549 INFO  PollingLogger - [START] moex {ticker=USD000UTSTOM}
+2026-12-06 15:48:35.623 INFO  org.example.storage.CsvStorage - Saved 1 records to data.csv (mode=APPEND, format=csv)
+2026-12-06 15:48:35.623 INFO  PollingLogger - [END] moex {ticker=USD000UTSTOM} OK
+2026-12-06 15:48:35.623 INFO  PollingLogger - [START] moex {ticker=CNYRUB_TOM}
+2026-12-06 15:48:35.654 INFO  org.example.storage.CsvStorage - Saved 2 records to data.csv (mode=APPEND, format=csv)
+2026-12-06 15:48:35.655 INFO  PollingLogger - [END] moex {ticker=CNYRUB_TOM} OK
+2026-12-06 15:48:35.655 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+2026-12-06 15:48:35.655 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Saint Petersburg: https://www.7timer.info/bin/api.pl?lon=30.3351&lat=59.9343&product=civil&output=json
+2026-12-06 15:48:35.877 INFO  o.example.sources.SevenTimerSource - Got 15281 bytes from 7Timer
+2026-12-06 15:48:35.881 INFO  org.example.storage.CsvStorage - Saved 3 records to data.csv (mode=APPEND, format=csv)
+2026-12-06 15:48:35.882 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+2026-12-06 15:48:35.882 INFO  PollingLogger - [START] weather {city=Moscow}
+2026-12-06 15:48:35.882 INFO  o.example.sources.SevenTimerSource - Calling 7Timer for city Moscow: https://www.7timer.info/bin/api.pl?lon=37.6173&lat=55.7558&product=civil&output=json
+2026-12-06 15:51:11.687 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-06 15:51:11.692 INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete

@@ -66,10 +66,10 @@ public record CsvStorage() implements Storage {
     }
 
     @Override
-    public List<AggregatedRecord> load(Path path) throws IOException {
+    public synchronized List<AggregatedRecord> load(Path path) throws IOException {
         // 1. Если файла нет, возвращаем пустой список и пишем WARN
-        if (!Files.exists(path)) {
-            log.warn("File {} does not exist, returning empty list", path);
+        if (!Files.exists(path) || Files.size(path) == 0) {
+            log.warn("File {} does not exist or is empty, returning empty list", path);
             return new ArrayList<>();
         }
 

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fe893204-8804-4af2-a270-5b731e264535" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/DataController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/DataController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/PollingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/controller/PollingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/http/HttpClientWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/http/HttpClientWrapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingTask.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/service/PollingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/service/PollingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/DataController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/DataController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/PollingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/PollingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/http/HttpClientWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/http/HttpClientWrapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingScheduler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/scheduler/PollingTask.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/service/PollingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/service/PollingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik" />
+  </component>
+  <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="$USER_HOME$/.gradle/wrapper/dists/gradle-9.1.0-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0" javaHome="/usr/lib/jvm/jdk-25.0.4.1-oracle-x64" gradleVersion="9.1.0" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 4
+}]]></component>
+  <component name="ProjectId" id="3N6FzwZFXAXqA9V4RIGjKoO4dbP" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.000_kursovik::home:jar:000_My:000_политех:001_папки:013_Java:002 практика:000_kursovik [:org.example.AggregatorApplication.main()].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "kursovik-2",
+    "kotlin-language-version-configured": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="AggregatorApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.AggregatorApplication" />
+      <module name="aggregator.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.AggregatorApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fe893204-8804-4af2-a270-5b731e264535" name="Changes" comment="" />
+      <created>1796559876921</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796559876921</updated>
+    </task>
+    <servers />
+  </component>
+</project>

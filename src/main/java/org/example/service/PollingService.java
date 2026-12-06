@@ -29,6 +29,11 @@ public class PollingService {
     private final PollingProperties properties;
     private final AtomicBoolean isRunning = new AtomicBoolean(false);
 
+    // Сохраняем фактические параметры последнего/текущего запуска (для status/data)
+    private volatile String currentFormat;
+    private volatile String currentOutput;
+    private volatile List<String> currentSources = new ArrayList<>();
+
     public PollingService(PollingScheduler scheduler,
                           @Qualifier("dataSources") Map<String, DataSource> sources,
                           @Qualifier("storages") Map<String, Storage> storages,
@@ -37,17 +42,30 @@ public class PollingService {
         this.sources = sources;
         this.storages = storages;
         this.properties = properties;
+        this.currentFormat = properties.format();
+        this.currentOutput = properties.output();
+        this.currentSources = new ArrayList<>(properties.sources().keySet());
     }
 
     public synchronized void startPolling(int n, int t, String format, String output, WriteMode mode, Map<String, List<Map<String, String>>> params) {
         if (isRunning.get()) {
             throw new IllegalStateException("Polling is already running");
         }
+        if (format == null || format.isBlank()) {
+            throw new IllegalArgumentException("Format must not be empty");
+        }
+        if (output == null || output.isBlank()) {
+            throw new IllegalArgumentException("Output path must not be empty");
+        }
 
-        Storage storage = storages.get(format);
+        String normalizedFormat = format.toLowerCase();
+        Storage storage = storages.get(normalizedFormat);
         if (storage == null) throw new IllegalArgumentException("Unknown format: " + format);
 
         Map<String, List<Map<String, String>>> safeParams = params != null ? params : Map.of();
+        if (safeParams.isEmpty()) {
+            throw new IllegalArgumentException("At least one source must be provided");
+        }
         Path outputPath = Path.of(output);
 
         // Если режим CREATE, удаляем файл ОДИН РАЗ перед стартом
@@ -62,6 +80,9 @@ public class PollingService {
 
         // Потоки всегда работают в режиме APPEND, чтобы не перезаписывать друг друга
         scheduler.start(n, t, safeParams, sources, storage, outputPath);
+        this.currentFormat = normalizedFormat;
+        this.currentOutput = output;
+        this.currentSources = new ArrayList<>(safeParams.keySet());
         isRunning.set(true);
     }
 
@@ -71,7 +92,19 @@ public class PollingService {
     }
 
     public PollingStatusResponse getStatus() {
-        List<String> active = new ArrayList<>(properties.sources().keySet());
-        return new PollingStatusResponse(isRunning.get(), active, properties.n(), properties.t());
+        return new PollingStatusResponse(
+                isRunning.get(),
+                new ArrayList<>(currentSources),
+                scheduler.getCurrentN(),
+                scheduler.getCurrentT()
+        );
+    }
+
+    public String getCurrentFormat() {
+        return currentFormat;
+    }
+
+    public String getCurrentOutput() {
+        return currentOutput;
     }
 }

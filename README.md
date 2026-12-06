@@ -1,59 +1,49 @@
-последовательными (от запуска до получения данных) и добавил информацию про mode.
-markdown
-
 # Многопоточный агрегатор данных из REST API (Этап 2)
 
-Spring Boot приложение, которое в многопоточном режиме опрашивает несколько открытых REST API, приводит ответы к единой модели и потокобезопасно сохраняет их в файл (JSON или CSV).
-Управление опросом (запуск, остановка, настройка) осуществляется через собственный REST API.
-
-## Содержание
-1. [Источники данных](#источники-данных)
-2. [Требования и запуск](#требования-и-запуск)
-3. [Конфигурация](#конфигурация)
-4. [Сценарий работы (Пошаговая инструкция)](#сценарий-работы-пошаговая-инструкция)
-5. [REST-эндпоинты](#rest-эндпоинты)
-6. [Структура проекта](#структура-проекта)
-7. [Архитектурные решения](#архитектурные-решения)
-8. [Логирование](#логирование)
-
----
+Spring Boot-приложение, которое в многопоточном режиме опрашивает несколько открытых REST API, приводит ответы к единой модели и потокобезопасно сохраняет их в файл (`json` или `csv`).
+Управление опросом выполняется через REST API.
 
 ## Источники данных
 
-| Имя | API | Параметры (примеры) | Что получает |
+| Имя | API | Параметры (из `application.yml`) | Что забирается |
 |---|---|---|---|
-| `moex` | MOEX ISS | `ticker=USD000UTSTOM` | Текущие торги по валютам и золоту: `LAST`, `OPEN`, `BID`, `OFFER`, объёмы, изменение за день |
-| `weather` | 7Timer! | `city=Saint Petersburg` | Погода: температура, скорость и направление ветра, облачность, осадки |
-| `exchangerate` | exchangerate.fun | `base=RUB` | Курсы к рублю: доллар, юань, золото за грамм |
+| `moex` | MOEX ISS | `ticker=USD000UTSTOM`, `ticker=CNYRUB_TOM` | Данные торгов (`LAST`, `OPEN`, `BID`, `OFFER`, объёмы, `change` и др.) |
+| `weather` | 7Timer! | `city=Saint Petersburg`, `city=Moscow` | Прогноз: температура, ветер, облачность, осадки |
+| `exchangerate` | exchangerate.fun | `base=RUB`, `base=EUR` | Курсы валют (для `RUB` также расчёт `usdRub`, `cnyRub`, `xauRubPerGram`) |
 
----
+> Для каждого источника в конфигурации задано минимум 2 набора параметров.
 
 ## Требования и запуск
 
-- **JDK 17** или новее
-- **Gradle** (в проекте есть wrapper — `./gradlew`)
+- JDK **25** (в `build.gradle.kts` настроен toolchain Java 25)
+- Gradle Wrapper (`./gradlew`)
 
-**Сборка проекта:**
+Сборка:
+
 ```bash
 ./gradlew clean build
 ```
-Запуск приложения (Spring Boot):
-bash
-```
+
+Запуск:
+
+```bash
 ./gradlew bootRun
 ```
-После запуска сервер будет доступен по адресу http://localhost:8080.
-Конфигурация
 
-Все настройки по умолчанию вынесены в файл src/main/resources/application.yml:
-yaml
-```
+Приложение поднимется на `http://localhost:8080`.
+
+## Конфигурация (`src/main/resources/application.yml`)
+
+```yaml
+server:
+  port: 8080
+
 polling:
-  n: 3                  # Максимальное число одновременно выполняемых задач (потоков)
-  t: 10                 # Интервал опроса в секундах (после завершения предыдущего)
-  output: data.json     # Путь к файлу результатов
-  format: json          # Формат по умолчанию (json или csv)
-  sources:              # Наборы параметров запросов (минимум 2 на каждый API)
+  n: 3                  # максимум одновременно выполняемых задач
+  t: 10                 # интервал (сек) после завершения предыдущего опроса этой же задачи
+  output: data.json     # файл результата по умолчанию
+  format: json          # json или csv
+  sources:              # наборы параметров для каждого API
     moex:
       - ticker: USD000UTSTOM
       - ticker: CNYRUB_TOM
@@ -64,176 +54,268 @@ polling:
       - base: RUB
       - base: EUR
 ```
-Сценарий работы (Пошаговая инструкция)
 
-Выполняйте эти команды строго по порядку в отдельном терминале, пока приложение запущено в другом.
-Шаг 1: Запуск опроса
+Если поле не передано в `POST /polling/start`, используется значение по умолчанию из `application.yml`.
+Если передан `sources`, он **полностью заменяет** наборы из конфигурации.
 
-Запускаем опрос с настройками по умолчанию (из application.yml). По умолчанию данные будут дописываться в конец файла (APPEND).
-bash
-```
-curl -X POST http://localhost:8080/polling/start
-```
-Шаг 2: Проверка статуса
+## REST API (4 эндпоинта)
 
-Убеждаемся, что опрос запустился и работает.
-bash
+| Метод | Эндпоинт | Назначение |
+|---|---|---|
+| `POST` | `/polling/start` | Запуск опроса (параметры опциональны) |
+| `POST` | `/polling/stop` | Остановка опроса |
+| `GET` | `/polling/status` | Статус опроса и текущие параметры |
+| `GET` | `/data` | Чтение данных из файла (опционально `?source=`) |
+
+### Тело запроса `POST /polling/start` (все поля опциональны)
+
+```json
+{
+  "n": 3,
+  "t": 10,
+  "format": "json",
+  "output": "data.json",
+  "mode": "create",
+  "sources": {
+    "moex": [{"ticker": "USD000UTSTOM"}],
+    "weather": [{"city": "Moscow"}],
+    "exchangerate": [{"base": "RUB"}]
+  }
+}
 ```
-curl http://localhost:8080/polling/status
+
+- `mode`: `create` (очистить/пересоздать файл перед стартом) или `append` (дописывать историю).
+- `sources`: если передан, заменяет конфигурацию целиком.
+
+## Демонстрация всех 4 эндпоинтов (пошагово)
+
+Запускайте команды в отдельном терминале при работающем приложении.
+
+### 1) `POST /polling/start` — запуск
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start
 ```
-Ожидаемый ответ:
-json
+
+Ожидаемо: `HTTP/1.1 200` (тело пустое).
+
+### 2) `GET /polling/status` — проверка статуса
+
+```bash
+curl -s http://localhost:8080/polling/status
 ```
+
+Пример ответа:
+
+```json
 {"running":true,"activeSources":["moex","weather","exchangerate"],"n":3,"t":10}
 ```
-Шаг 3: Получение данных
 
-Подождите 10-15 секунд, чтобы потоки успели сделать первый опрос и сохранить данные. Затем запросите их:
-bash
+### 3) `GET /data` — получить сохранённые данные
+
+Подождите 10–15 секунд после старта, затем:
+
+```bash
+curl -s http://localhost:8080/data
 ```
-curl http://localhost:8080/data
+
+Пример (сокращённо): JSON-массив записей `AggregatedRecord` с полями `source`, `fetchedAt`, `fields`.
+
+### 4) `POST /polling/stop` — остановка
+
+```bash
+curl -i -X POST http://localhost:8080/polling/stop
 ```
-(Вы увидите JSON-массив с записями от MOEX, погоды и курсов валют).
-Шаг 4: Фильтрация данных
 
-Получите данные только по конкретному источнику:
-bash
+Ожидаемо: `HTTP/1.1 200`.
+
+Проверка после остановки:
+
+```bash
+curl -s http://localhost:8080/polling/status
 ```
-curl http://localhost:8080/data?source=weather
+
+Пример: `"running":false`.
+
+## Демонстрация тонкостей / важных сценариев
+
+### A. Все 4 эндпоинта + фильтрация `GET /data?source=...`
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start
+curl -s http://localhost:8080/polling/status
+sleep 15
+curl -s "http://localhost:8080/data?source=weather"
+curl -i -X POST http://localhost:8080/polling/stop
 ```
-Шаг 5: Остановка опроса
 
-Останавливаем потоки и освобождаем ресурсы.
-bash
+Что показывает:
+- запуск/статус/чтение/остановка работают;
+- `source` фильтрует записи по конкретному источнику.
+
+### B. Повторный старт уже запущенного опроса -> `409 Conflict`
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start
+curl -i -X POST http://localhost:8080/polling/start
 ```
-curl -X POST http://localhost:8080/polling/stop
+
+Ожидаемо (второй запрос):
+
+```json
+{"error":"Polling is already running"}
 ```
-REST-эндпоинты
-Метод	Эндпоинт	Назначение
-POST	/polling/start	Запуск опроса. Тело запроса необязательно.
-POST	/polling/stop	Остановка опроса и освобождение потоков.
-GET	/polling/status	Статус: запущен ли опрос, активные источники, параметры n и t.
-GET	/data	Содержимое файла с результатами. Опциональный параметр ?source=.
-Параметры тела /polling/start
+HTTP-код: `409`.
 
-Все поля необязательны. Если поле не передано, берется значение из application.yml.
+### C. Неверные параметры -> `400 Bad Request`
 
-    n (int) — количество потоков.
+Неизвестный формат:
 
-    t (int) — интервал опроса в секундах.
-
-    format (string) — json или csv.
-
-    output (string) — имя файла.
-
-    mode (string) — create (перезаписывать файл при каждом опросе) или append (дописывать историю).
-
-    sources (object) — свои наборы параметров (полностью заменяют конфиг).
-
-Примеры кастомных запросов (curl)
-
-1. Запуск с сохранением истории (APPEND) и своими тикерами:
-bash
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{"format":"xml"}'
 ```
-curl -X POST http://localhost:8080/polling/start \
+
+Неизвестный режим:
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"rewrite"}'
+```
+
+Неизвестный источник:
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{"sources":{"unknown":[{"x":"1"}]}}'
+```
+
+Ожидаемо: HTTP `400` и JSON с полем `error`.
+
+### D. Кастомные `n`, `t`, `mode`, `output`, `format` (переопределение дефолтов)
+
+Запуск с кастомными параметрами (меньше потоков, чаще опрос, CSV, режим append):
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
   -H "Content-Type: application/json" \
   -d '{
-    "n": 2, 
-    "t": 5, 
-    "mode": "append",
+    "n": 2,
+    "t": 5,
+    "format": "csv",
+    "output": "data.csv",
+    "mode": "append"
+  }'
+
+curl -s http://localhost:8080/polling/status
+sleep 12
+curl -s http://localhost:8080/data | head -c 400 && echo
+curl -i -X POST http://localhost:8080/polling/stop
+```
+
+Что показывает:
+- используются переданные `n/t`;
+- результат пишется в `data.csv`;
+- `GET /data` читает **текущий** файл/формат запуска (не только дефолт из `application.yml`).
+
+### E. Полная замена `sources` (и демонстрация разных наборов параметров)
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
+  -H "Content-Type: application/json" \
+  -d '{
+    "n": 2,
+    "t": 5,
     "sources": {
       "moex": [
-        {"ticker": "SBER"}, 
-        {"ticker": "GAZP"}
+        {"ticker": "USD000UTSTOM"},
+        {"ticker": "CNYRUB_TOM"}
+      ],
+      "weather": [
+        {"city": "Saint Petersburg"},
+        {"city": "Moscow"}
+      ],
+      "exchangerate": [
+        {"base": "RUB"},
+        {"base": "EUR"}
       ]
     }
   }'
 ```
-2. Запуск с перезаписью файла (CREATE) и сохранением в CSV:
-(В файле всегда будут только самые свежие данные)
-bash
-```
-curl -X POST http://localhost:8080/polling/start \
+
+Что показывает:
+- переданный `sources` заменяет дефолтный набор;
+- у каждого API используется минимум 2 набора параметров;
+- для `exchangerate` параметр `base` реально влияет на запрос/результат (`RUB` и `EUR` дают разные данные).
+
+### F. Режим `create` vs `append`
+
+`create` — перед стартом удаляет старый файл (новый цикл начинается "с нуля"):
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
   -H "Content-Type: application/json" \
-  -d '{"format": "csv", "output": "my_data.csv", "mode": "create"}'
+  -d '{"mode":"create","output":"data.json","format":"json"}'
 ```
-3. Ошибочный сценарий (409 Conflict):
-Попытка запустить опрос, когда он уже работает, вернет ошибку:
-bash
-```
-curl -X POST http://localhost:8080/polling/start
-# Ответ: {"error": "Polling is already running"}
-```
-4. Ошибочный сценарий (400 Bad Request):
-Передача неверного формата:
-bash
-```
-curl -X POST http://localhost:8080/polling/start \
+
+`append` — дописывает новые записи в существующий файл:
+
+```bash
+curl -i -X POST http://localhost:8080/polling/start \
   -H "Content-Type: application/json" \
-  -d '{"format": "xml"}'
-# Ответ: {"error": "Unknown format: xml"}
+  -d '{"mode":"append","output":"data.json","format":"json"}'
 ```
-Структура проекта
-text
+
+## Логирование (требование этапа 2)
+
+Логи пишутся в консоль и в `app.log` (см. `src/main/resources/logback.xml`).
+
+Для каждого опроса фиксируются две строки:
+- `[START] ...` перед запросом
+- `[END] ... OK/ERROR` после завершения (успех, ошибка, таймаут)
+
+В логах указываются:
+- время с точностью до миллисекунд
+- событие (`START`/`END`)
+- имя API
+- параметры запроса
+- результат (`OK` или `ERROR: ...`)
+
+Пример:
+
+```text
+14:45:02.123 INFO  PollingLogger - [START] weather {city=Saint Petersburg}
+14:45:03.456 INFO  PollingLogger - [END] weather {city=Saint Petersburg} OK
+14:45:04.789 INFO  PollingLogger - [START] moex {ticker=SBER}
+14:45:05.012 ERROR PollingLogger - [END] moex {ticker=SBER} ERROR: HTTP 500
 ```
-src/main/java/org/example/
-├── AggregatorApplication.java  — Точка входа Spring Boot
-├── config/
-│   ├── AppConfig.java          — Настройка пула потоков (Bean) и сборка Map
-│   └── GlobalExceptionHandler.java — Обработка 400 и 409 ошибок
-├── controller/
-│   ├── DataController.java     — GET /data
-│   └── PollingController.java  — POST /polling/start, /stop, GET /status
-├── dto/
-│   ├── PollingRequest.java     — DTO для тела старта
-│   └── PollingStatusResponse.java — DTO для статуса
-├── core/
-│   └── AggregatedRecord.java   — Единая модель (record)
-├── scheduler/
-│   ├── PollingScheduler.java   — Управление пулом потоков
-│   └── PollingTask.java        — Задача (Runnable), выполняемая в потоке
-├── service/
-│   └── PollingService.java     — Бизнес-логика (состояние, вызов планировщика)
-├── sources/
-│   ├── DataSource.java         — Интерфейс источника
-│   ├── MoexCurrencySource.java
-│   ├── SevenTimerSource.java
-│   └── ExchangeRateFunSource.java
-├── storage/
-│   ├── Storage.java            — Интерфейс (save, load, readRaw)
-│   ├── JsonStorage.java        — Потокобезопасная запись JSON
-│   ├── CsvStorage.java         — Потокобезопасная запись CSV
-│   └── WriteMode.java          — CREATE / APPEND
-└── http/
-    └── HttpClientWrapper.java  — Единственное место с HTTP-вызовами
+
+Проверка логов во время работы:
+
+```bash
+tail -f app.log
 ```
-Архитектурные решения
 
-    Пул потоков объявлен бином: В AppConfig создается ScheduledThreadPoolExecutor. При остановке Spring контекста вызывается destroyMethod = "shutdown", что гарантирует корректное завершение.
+## Как устроено (кратко по архитектуре)
 
-    Разделение ответственности (SRP):
+- `controller/*` — тонкие REST-контроллеры (без бизнес-логики опроса)
+- `service/PollingService` — состояние запуска, валидация, выбор storage/режима
+- `scheduler/PollingScheduler` — отдельный компонент управления потоками и расписанием
+- `scheduler/PollingTask` — одна задача опроса (START/END, сохранение, перепланирование)
+- `sources/*` — реализации источников (`DataSource`)
+- `http/HttpClientWrapper` — единая точка HTTP-запросов
+- `storage/*` — потокобезопасное сохранение/чтение JSON и CSV
+- `config/AppConfig` — бины Spring (в т.ч. `ScheduledThreadPoolExecutor`)
 
-        Controller — принимает HTTP-запросы.
+## Важные детали реализации
 
-        PollingService — хранит состояние (запущен/остановлен).
-
-        PollingScheduler — управляет временем и потоками.
-
-        PollingTask — инкапсулирует логику одного опроса.
-
-    Потокобезопасность: Классы JsonStorage и CsvStorage используют synchronized методы save, чтобы несколько потоков не писали в файл одновременно.
-
-    Внедрение зависимостей (DIP): Все зависимости передаются через конструкторы. Spring собирает реализации DataSource в Map.
-
-    Расширяемость (OCP): Чтобы добавить новый API, достаточно создать класс с @Component, реализующий DataSource.
-
-Логирование
-
-Логи пишутся в консоль и в файл app.log. Каждый опрос логируется двумя строками (с точностью до миллисекунд):
-text
-```
-14:45:02.123 [START] weather {city=Saint Petersburg}
-14:45:03.456 [END] weather {city=Saint Petersburg} OK
-14:45:04.789 [START] moex {ticker=SBER}
-14:45:05.012 [END] moex {ticker=SBER} ERROR: HTTP 500
-```
+- Пул потоков создан как Spring Bean (`ScheduledThreadPoolExecutor`) и закрывается при остановке контекста (`destroyMethod="shutdown"`).
+- Одновременно выполняется не более `n` задач (ограничение пула).
+- Повторный опрос той же задачи планируется через `t` секунд **после завершения** предыдущего опроса.
+- Запись в файл потокобезопасная (`synchronized` в storage).
+- Контроллеры возвращают `400` для неверных параметров и `409` для повторного запуска.
+- HTTP-запросы к внешним API выполняются только в `HttpClientWrapper` (единая точка сетевого доступа).
+- Для учебного окружения в `HttpClientWrapper` включён trust-all SSL (обход проверки сертификатов), иначе на некоторых машинах MOEX падает с `PKIX path building failed`. Для продакшена так делать нельзя.
