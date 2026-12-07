@@ -5,12 +5,36 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fe893204-8804-4af2-a270-5b731e264535" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/app.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/data.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/config/AppConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/config/AppConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/model/AggregatedRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/model/AggregatedRecord.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/scheduler/PollingScheduler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/MoexCurrencySource.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/MoexCurrencySource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/SevenTimerSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/sources/SevenTimerSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/JsonStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/main/java/org/example/storage/JsonStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/controller/DataControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/controller/DataControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/scheduler/PollingSchedulerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/scheduler/PollingSchedulerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/scheduler/PollingTaskTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/scheduler/PollingTaskTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/storage/CsvStorageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/storage/CsvStorageTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/storage/JsonStorageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik/src/test/java/org/example/storage/JsonStorageTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/AggregatedRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/AggregatedRecord.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/sources/ExchangeRateFunSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/sources/MoexCurrencySource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/sources/MoexCurrencySource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/sources/SevenTimerSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/sources/SevenTimerSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/storage/CsvStorage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,26 +50,26 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../../000_политех/001_папки/013_Java/002 практика/000_kursovik" />
   </component>
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="$USER_HOME$/.gradle/wrapper/dists/gradle-9.1.0-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0" javaHome="/usr/lib/jvm/jdk-25.0.4.1-oracle-x64" gradleVersion="9.1.0" />
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 4
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="3N6FzwZFXAXqA9V4RIGjKoO4dbP" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.000_kursovik::home:jar:000_My:000_политех:001_папки:013_Java:002 практика:000_kursovik [:org.example.AggregatorApplication.main()].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "kursovik-2",
-    "kotlin-language-version-configured": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.000_kursovik::home:jar:000_My:000_политех:001_папки:013_Java:002 практика:000_kursovik [:org.example.AggregatorApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;kursovik-2&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="AggregatorApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.AggregatorApplication" />

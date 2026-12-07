@@ -56,7 +56,7 @@ public record JsonStorage(ObjectMapper mapper) implements Storage {
 
         // 3. Чтение (теперь метод synchronized, не будет читать во время записи)
         return mapper().readValue(path.toFile(),
-                new TypeReference<List<AggregatedRecord>>() {});
+                new TypeReference<>() {});
     }
 
     @Override

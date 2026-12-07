@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledExecutorService;
@@ -26,7 +27,7 @@ class PollingTaskTest {
         AtomicBoolean running = new AtomicBoolean(true);
         Path out = Path.of("data.json");
         Map<String, String> params = Map.of("ticker", "USD000UTSTOM");
-        List<AggregatedRecord> records = List.of(new AggregatedRecord("moex", Instant.now(), Map.of("k", "v")));
+        List<AggregatedRecord> records = List.of(new AggregatedRecord("moex", ZonedDateTime.now(), Map.of("k", "v")));
 
         when(source.getName()).thenReturn("moex");
         when(source.fetch(params)).thenReturn(records);

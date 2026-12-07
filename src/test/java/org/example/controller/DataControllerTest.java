@@ -11,6 +11,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -38,8 +39,8 @@ class DataControllerTest {
         when(pollingService.getCurrentOutput()).thenReturn("data.json");
         when(storages.get("json")).thenReturn(storage);
         when(storage.load(Path.of("data.json"))).thenReturn(List.of(
-                new AggregatedRecord("moex", Instant.parse("2026-12-06T12:00:00Z"), Map.of("LAST", 90.5)),
-                new AggregatedRecord("weather", Instant.parse("2026-12-06T12:00:00Z"), Map.of("temperature", 5))
+                new AggregatedRecord("moex", ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of("LAST", 90.5)),
+                new AggregatedRecord("weather", ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of("temperature", 5))
         ));
 
         mockMvc.perform(get("/data"))
@@ -56,8 +57,8 @@ class DataControllerTest {
         when(pollingService.getCurrentOutput()).thenReturn("data.json");
         when(storages.get("json")).thenReturn(storage);
         when(storage.load(any())).thenReturn(List.of(
-                new AggregatedRecord("moex", Instant.parse("2026-12-06T12:00:00Z"), Map.of("LAST", 90.5)),
-                new AggregatedRecord("weather", Instant.parse("2026-12-06T12:00:00Z"), Map.of("temperature", 5))
+                new AggregatedRecord("moex", ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of("LAST", 90.5)),
+                new AggregatedRecord("weather", ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of("temperature", 5))
         ));
 
         mockMvc.perform(get("/data").param("source", "weather"))

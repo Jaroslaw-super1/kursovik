@@ -6,7 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +21,8 @@ class CsvStorageTest {
     @TempDir
     Path tempDir;
 
-    private AggregatedRecord rec(String source, Instant time, Map<String, Object> fields) {
+    // ИСПРАВЛЕНО: принимаем ZonedDateTime и используем его, а не создаем новое
+    private AggregatedRecord rec(String source, ZonedDateTime time, Map<String, Object> fields) {
         return new AggregatedRecord(source, time, fields);
     }
 
@@ -32,14 +33,19 @@ class CsvStorageTest {
         fields.put("ticker", "USD000UTSTOM");
         fields.put("LAST", 90.5);
         fields.put("change", null);
-        AggregatedRecord record = rec("moex", Instant.parse("2026-12-06T12:00:00Z"), fields);
+
+        // ИСПРАВЛЕНО: ZonedDateTime.parse вместо Instant.parse
+        AggregatedRecord record = rec("moex", ZonedDateTime.parse("2026-12-06T12:00:00Z"), fields);
 
         storage.save(List.of(record), file, WriteMode.CREATE);
         List<AggregatedRecord> loaded = storage.load(file);
 
         assertThat(loaded).hasSize(1);
         assertThat(loaded.get(0).source()).isEqualTo("moex");
-        assertThat(loaded.get(0).fetchedAt()).isEqualTo(Instant.parse("2026-12-06T12:00:00Z"));
+
+        // ИСПРАВЛЕНО: сравниваем с ZonedDateTime.parse
+        assertThat(loaded.get(0).fetchedAt()).isEqualTo(ZonedDateTime.parse("2026-12-06T12:00:00Z"));
+
         assertThat(loaded.get(0).fields().get("ticker")).isEqualTo("USD000UTSTOM");
         assertThat(((Number) loaded.get(0).fields().get("LAST")).doubleValue()).isEqualTo(90.5);
         assertThat(loaded.get(0).fields().get("change")).isNull();
@@ -48,8 +54,10 @@ class CsvStorageTest {
     @Test
     void saveAppendAddsRecords() throws Exception {
         Path file = tempDir.resolve("data.csv");
-        storage.save(List.of(rec("moex", Instant.parse("2026-12-06T12:00:00Z"), Map.of("a", 1))), file, WriteMode.CREATE);
-        storage.save(List.of(rec("weather", Instant.parse("2026-12-06T12:00:01Z"), Map.of("b", 2))), file, WriteMode.APPEND);
+
+        // ИСПРАВЛЕНО: ZonedDateTime.parse
+        storage.save(List.of(rec("moex", ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of("a", 1))), file, WriteMode.CREATE);
+        storage.save(List.of(rec("weather", ZonedDateTime.parse("2026-12-06T12:00:01Z"), Map.of("b", 2))), file, WriteMode.APPEND);
 
         List<AggregatedRecord> loaded = storage.load(file);
 
@@ -71,7 +79,9 @@ class CsvStorageTest {
         Path file = tempDir.resolve("data.csv");
         Map<String, Object> fields = new LinkedHashMap<>();
         fields.put("note", "hello, \"world\"");
-        storage.save(List.of(rec("x", Instant.parse("2026-12-06T12:00:00Z"), fields)), file, WriteMode.CREATE);
+
+        // ИСПРАВЛЕНО: ZonedDateTime.parse
+        storage.save(List.of(rec("x", ZonedDateTime.parse("2026-12-06T12:00:00Z"), fields)), file, WriteMode.CREATE);
 
         String raw = storage.readRaw(file);
         List<AggregatedRecord> loaded = storage.load(file);

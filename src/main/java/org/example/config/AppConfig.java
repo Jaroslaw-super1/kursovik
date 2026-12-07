@@ -1,6 +1,8 @@
 package org.example.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.example.sources.DataSource;
 import org.example.storage.CsvStorage;
 import org.example.storage.JsonStorage;
@@ -12,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -21,6 +24,20 @@ import java.util.stream.Collectors;
 @Configuration
 @EnableConfigurationProperties(AppConfig.PollingProperties.class)
 public class AppConfig {
+
+    // НОВЫЙ БИН: Настраиваем ObjectMapper (Jackson) вручную.
+    // Это нужно, чтобы заставить его писать время в московском часовом поясе (+03:00), а не в UTC (Z).
+    @Bean
+    public ObjectMapper objectMapper() {
+        ObjectMapper mapper = new ObjectMapper();
+        // Подключаем поддержку java.time.* (ZonedDateTime, LocalDate и т.д.)
+        mapper.registerModule(new JavaTimeModule());
+        // Отключаем запись дат в виде чисел (timestamps)
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        // Принудительно ставим московское время
+        mapper.setTimeZone(TimeZone.getTimeZone("Europe/Moscow"));
+        return mapper;
+    }
 
     // @Bean — говорит Spring: "Вызови этот метод один раз при старте и положи результат в контейнер (IoC)".
     // destroyMethod = "shutdown" — при выключении Spring вызовет метод shutdown() у этого пула, чтобы закрыть потоки.
@@ -38,7 +55,7 @@ public class AppConfig {
                 .collect(Collectors.toMap(DataSource::getName, Function.identity()));
     }
 
-    // Создаем хранилище JSON. Spring сам передаст сюда ObjectMapper (он создается автоматически в Spring Boot).
+    // Создаем хранилище JSON. Spring сам передаст сюда ObjectMapper (тот самый, что мы настроили выше).
     @Bean
     public JsonStorage jsonStorage(ObjectMapper mapper) {
         return new JsonStorage(mapper);

@@ -9,7 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -92,7 +93,7 @@ public record SevenTimerSource(HttpClientWrapper http, ObjectMapper mapper) impl
         }
 
         // 13. Возвращаем готовую запись (используем getName() и текущее время)
-        return List.of(new AggregatedRecord(getName(), Instant.now(), fields));
+        return List.of(new AggregatedRecord(getName(), ZonedDateTime.now(ZoneId.of("Europe/Moscow")), fields));
     }
 
     // Вспомогательный метод для безопасного парсинга чисел

@@ -9,6 +9,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
@@ -56,7 +57,7 @@ class PollingSchedulerTest {
             // держим задачи, чтобы зафиксировать параллельность
             allowFinish.await(2, TimeUnit.SECONDS);
             runningNow.decrementAndGet();
-            return List.of(new AggregatedRecord("moex", Instant.now(), Map.of("k", "v")));
+            return List.of(new AggregatedRecord("moex", ZonedDateTime.now(), Map.of("k", "v")));
         });
 
         Storage storage = mock(Storage.class);
@@ -114,7 +115,7 @@ class PollingSchedulerTest {
         when(source.getName()).thenReturn("moex");
         when(source.fetch(any())).thenAnswer(inv -> {
             calls.incrementAndGet();
-            return List.of(new AggregatedRecord("moex", Instant.now(), Map.of()));
+            return List.of(new AggregatedRecord("moex", ZonedDateTime.now(), Map.of()));
         });
 
         scheduler.start(1, 0, Map.of("moex", List.of(Map.of("ticker", "A"))),

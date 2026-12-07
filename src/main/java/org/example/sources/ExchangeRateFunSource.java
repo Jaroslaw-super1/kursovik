@@ -11,7 +11,8 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -72,7 +73,7 @@ public record ExchangeRateFunSource(HttpClientWrapper http, ObjectMapper mapper)
             log.error("Unexpected data format from exchangerate.fun (base={})", base, e);
         }
 
-        return List.of(new AggregatedRecord(getName(), Instant.now(), fields));
+        return List.of(new AggregatedRecord(getName(), ZonedDateTime.now(ZoneId.of("Europe/Moscow")), fields));
     }
 
     private void putRate(Map<String, Object> fields, JsonNode rates, String code) {

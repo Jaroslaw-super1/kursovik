@@ -9,7 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,7 +69,7 @@ public record MoexCurrencySource(HttpClientWrapper http, ObjectMapper mapper) im
             log.error("Unexpected data format from MOEX ticker {}", ticker, e);
         }
 
-        return new AggregatedRecord(getName(), Instant.now(), fields);
+        return new AggregatedRecord(getName(), ZonedDateTime.now(ZoneId.of("Europe/Moscow")), fields);
     }
 
     private void mergeBlock(JsonNode block, Map<String, Object> fields) {

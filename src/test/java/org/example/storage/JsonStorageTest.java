@@ -8,6 +8,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -23,7 +24,7 @@ class JsonStorageTest {
     Path tempDir;
 
     private AggregatedRecord rec(String source, String key, Object value) {
-        return new AggregatedRecord(source, Instant.parse("2026-12-06T12:00:00Z"), Map.of(key, value));
+        return new AggregatedRecord(source, ZonedDateTime.parse("2026-12-06T12:00:00Z"), Map.of(key, value));
     }
 
     @Test

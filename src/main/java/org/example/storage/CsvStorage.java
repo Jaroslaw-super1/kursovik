@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
+import java.time.ZonedDateTime; // ИЗМЕНЕНО: импортируем ZonedDateTime
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -76,7 +76,9 @@ public record CsvStorage() implements Storage {
         // 2. Подготавливаем переменные для сборки текущей записи
         List<AggregatedRecord> records = new ArrayList<>();
         String currentSource = null;
-        Instant currentTime = null;
+
+        // ИЗМЕНЕНО: используем ZonedDateTime вместо Instant
+        ZonedDateTime currentTime = null;
         Map<String, Object> currentFields = new LinkedHashMap<>();
 
         // 3. Открываем файл на чтение и пропускаем первую строку (заголовок)
@@ -92,12 +94,14 @@ public record CsvStorage() implements Storage {
 
                 // 5. Разбираем строку на колонки
                 String source = cells.get(0);
-                Instant fetchedAt = Instant.parse(cells.get(1));
+
+                // ИЗМЕНЕНО: парсим строку сразу в ZonedDateTime (ZonedDateTime понимает формат с "Z")
+                ZonedDateTime fetchedAt = ZonedDateTime.parse(cells.get(1));
+
                 String field = cells.get(2);
                 Object value = parseValue(cells.get(3));
 
                 // 6. Если сменился source или fetchedAt, значит началась новая запись.
-                // Сохраняем предыдущую и очищаем мапу для полей.
                 if (currentSource != null
                         && (!currentSource.equals(source) || !currentTime.equals(fetchedAt))) {
                     records.add(new AggregatedRecord(currentSource, currentTime, currentFields));
@@ -122,15 +126,12 @@ public record CsvStorage() implements Storage {
 
     @Override
     public String readRaw(Path path) throws IOException {
-        // 1. Проверяем существование файла
         if (!Files.exists(path)) {
             throw new IOException("File not found: " + path);
         }
-        // 2. Читаем файл целиком как строку
         return Files.readString(path, StandardCharsets.UTF_8);
     }
 
-    // Экранирование по RFC 4180: оборачиваем в кавычки, если есть запятая или кавычки
     private static String escape(String s) {
         if (s == null) return "";
         if (s.contains(",") || s.contains("\"") || s.contains("\n") || s.contains("\r")) {
@@ -139,7 +140,6 @@ public record CsvStorage() implements Storage {
         return s;
     }
 
-    // Парсер строки CSV с поддержкой quoted-полей (кавычек)
     private static List<String> parseLine(String line) {
         List<String> result = new ArrayList<>();
         StringBuilder cur = new StringBuilder();
@@ -167,7 +167,6 @@ public record CsvStorage() implements Storage {
         return result;
     }
 
-    // Парсинг значений: "null" или пустота -> null; целое -> Long; дробное -> Double; иначе -> String
     private static Object parseValue(String s) {
         if (s == null || s.isEmpty() || "null".equals(s)) return null;
         try { return Long.parseLong(s); } catch (NumberFormatException ignored) {}
